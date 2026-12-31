@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<title>USNet: интернет свободы</title>
+<meta name="claude:search" content="Браузерная игра-сатира: вымышленный внутренний интернет из 37 сайтов в духе GTA. Можно писать посты, свайпать анкеты, играть на бирже и разгадывать загадку Саранчи.">
+<style>
+:root{color-scheme:light;--bg:#e9e6da;--card:#fff;--ink:#14213d;--mut:#5d6475;--line:#14213d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10182c;--card:#1b2540;--ink:#f1eee2;--mut:#a7aec2;--line:#8b96b5}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10182c;--card:#1b2540;--ink:#f1eee2;--mut:#a7aec2;--line:#8b96b5}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Verdana,sans-serif}
+main,header{max-width:560px;margin:auto;padding:10px}
+header{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px}
+h1{font:700 30px Georgia,serif;margin:0;padding:14px;color:#fff;border-radius:4px 4px 0 0}
+.page{background:var(--card);border:2px solid var(--line);border-radius:4px}.in{padding:12px}
+.item{border-bottom:1px dashed var(--line);padding:10px 0}small{color:var(--mut)}
+button,input{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink);margin:3px 0}
+input{width:100%}button{cursor:pointer}.g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#cop{position:fixed;inset:0;background:#8b0000;color:#fff;padding:calc(30px + env(safe-area-inset-top,0px)) 20px;text-align:center;overflow:auto;display:none;z-index:9}
+body{font:14px/1.45 Tahoma,Verdana,sans-serif;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:14px 14px}
+.page{border:3px outset #9bb;border-radius:0}button{border:3px outset #bbb;border-radius:0;background:#d4d0c8;color:#000;font-weight:700}button:active{border-style:inset}input{border:3px inset #bbb;border-radius:0}
+#url{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;padding:4px 8px;font-size:12px;overflow-wrap:anywhere}
+h1{border-radius:0;text-align:center;font:italic 700 30px 'Times New Roman',serif;text-shadow:2px 2px #000;border-bottom:4px ridge gold}h1 i{display:block;font-size:44px}h1 small{display:block;color:#ff0;font:700 13px 'Comic Sans MS',cursive}
+.run{overflow:hidden;white-space:nowrap;background:#000;color:#0f0;font:12px 'Courier New',monospace}.run span{display:inline-block;padding-left:100%;animation:r 14s linear infinite}@keyframes r{to{transform:translateX(-100%)}}@media(prefers-reduced-motion:reduce){.run span{animation:none;padding:0}.run{white-space:normal}}
+.tile{display:flex;gap:10px;width:100%;text-align:left;align-items:center}.tile i{font-size:30px}.tile small{display:block;color:#333;font-weight:400}
+footer{text-align:center;font-size:11px;padding:8px;border-top:3px double var(--line)}footer b{background:#000;color:#0f0;font-family:monospace;padding:0 4px}
+.page{color:var(--ink)}
+.s-chirp{--card:#e8f5fd;--ink:#102030;font-family:'Trebuchet MS'}.s-chirp .item{display:flex;gap:8px;background:#fff;border:1px solid #9cd;border-radius:12px;padding:8px;margin:6px 0}.s-chirp button,.s-flame button{border-radius:30px}.av{font-size:26px}
+.s-flame{--card:#ffe3ee;--ink:#5a0a2a;text-align:center}.prof{background:#fff;border:8px solid #fff;box-shadow:0 0 0 2px #d6336c;transform:rotate(-2deg);margin:14px}.prof i{display:block;font-size:90px}
+.s-car{--card:#ff0;--ink:#c00;text-align:center;font-family:Impact}.s-car .big{font-size:28px;width:100%;background:#0c0;border-width:8px}
+.s-locust{--card:#000;--ink:#3f6;--line:#3f6;font-family:'Courier New'}.s-locust input,.s-locust button{background:#000;color:#3f6}
+.s-find{--card:#fff;--ink:#222;text-align:center}.logo{font:700 46px Georgia;color:#2b8a3e}
+.s-news{--card:#f4f1e8;--ink:#111;font-family:'Times New Roman'}.lead{font-size:28px;font-weight:700;border-block:4px double;padding:8px 0}.cols{columns:2;column-rule:1px solid}
+.s-bank{--card:#dde6ec;--ink:#06283d}table{width:100%;border-collapse:collapse}td,th{border:1px solid var(--line);padding:6px;text-align:left}
+.s-bull{--card:#111a2e;--ink:#ffb000;--line:#456;font-family:'Courier New'}.bars{display:flex;align-items:end;gap:3px;height:90px}.bars b{flex:1}
+.s-sue{--card:#f3e3bd;--ink:#3a2408;font-family:Georgia;text-align:center}.s-sue .in{border:8px double #7f5539}
+.s-med{--card:#fff;--ink:#055;border-radius:14px}
+.s-shop{--card:#fff;--ink:#222}.prod{border:1px solid #ccc;padding:8px;text-align:center}.prod i{font-size:44px;display:block}
+.s-arms{--card:#4b5320;--ink:#fff;--line:#c9b037;font-family:Impact;letter-spacing:1px}
+.s-vote{--card:#fff;--ink:#0a1f5c;text-align:center}
+.s-beg{--card:#f0fff4;--ink:#14532d}progress{width:100%;height:18px}
+.s-rest{--card:#222;--ink:#ddd;--line:#777;font-family:Georgia;text-align:center}.tomb{border:3px solid #888;border-radius:70px 70px 0 0;padding:24px 10px 10px;margin:8px 0;background:#444}
+.page{display:flex;flex-direction:column;overflow:hidden}select{font:inherit;width:100%;padding:8px;margin:4px 0}
+.win{border:3px outset #ccc;margin:8px 0;padding:6px;background:var(--card)}.bar{background:#000080;color:#fff;font-weight:700;padding:2px 6px;margin:-6px -6px 6px}
+.ban{width:100%;background:#ff0;color:#c00;font-size:17px;animation:bl 1s steps(2) infinite}.b2{background:#f0f;color:#fff}@keyframes bl{50%{filter:invert(1)}}@media(prefers-reduced-motion:reduce){.ban{animation:none}}
+.icons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.icons button{color:#fff;font-size:11px;min-width:0;overflow-wrap:anywhere}.icons i{display:block;font-size:30px}
+.scr{background:#021;color:#3f6;font:20px monospace;padding:12px}.wound{display:flex;justify-content:space-between;background:#c66;padding:20px;border-radius:50%}.sky{position:relative;height:280px;background:#050a2a;overflow:hidden}
+.s-news h1,.s-bank h1{text-align:left}.s-news .run,.s-bull .run,.s-vote .run{order:-1}.s-bank .run,.s-rest .run,.s-med .run{order:5}
+.s-car h1,.s-shop h1{transform:rotate(-2deg)}.s-sue h1,.s-rest h1{order:2}.s-find h1,.s-find .run{display:none}.s-bank #ds,.s-arms #ds{text-align:right}.s-med .in{order:-1}.s-beg h1{text-align:right}
+#end{position:fixed;inset:0;background:#000080;color:#fff;padding:calc(30px + env(safe-area-inset-top,0px)) 20px;text-align:center;overflow:auto;display:none;z-index:8}
+#msg:not(:empty){position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#ffffe1;color:#000;border:2px solid #000;padding:6px}
+.s-mail{--card:#fffbe6;--ink:#3a2a00}.s-lol{--card:#2a0a3d;--ink:#ffd6ff;text-align:center}.s-doc{--card:#fff4f0;--ink:#4a1010;text-align:center}.s-sky{--card:#0b1030;--ink:#dfe6ff;--line:#556}.s-os{--card:#d4d0c8;--ink:#000}
+.s-os .scr{font-size:14px;overflow-wrap:anywhere}.sky button{position:absolute;background:none;border:0;color:#fff;margin:0;padding:4px;line-height:1}
+.tile i{width:56px;height:56px;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;border:2px solid #000}.tile span{min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}.s-cops{--card:#e3ecfa;--ink:#0a1f44;text-align:center}.s-cops .prof{box-shadow:0 0 0 2px #1d3557;color:#111;transform:none}
+h3{margin:16px 0 4px;text-align:left;border-bottom:3px double var(--line)}.tile{margin:5px 0}.tile:nth-of-type(even){background:#ece6c8}
+.tile em{font:700 10px Tahoma,sans-serif;background:#ff0;color:#c00;padding:1px 4px}.tile.top{background:#fff6a8;border-width:5px}.ban small{font-size:10px;color:inherit}.s-home .logo{text-align:center}
+.v nav{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.v nav .on{border-style:inset;font-weight:700}.v a{display:block;margin-top:12px;text-decoration:underline;cursor:pointer}
+.v1{display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px}.v1 nav{flex-direction:column;justify-content:flex-start}.v1 nav button{font-size:12px;padding:6px 2px}
+.v2{display:flex;flex-direction:column}.v2 nav{order:2;border-top:4px ridge;padding-top:6px;margin-top:8px}.v3 nav button{background:none;border:0;color:inherit;text-decoration:underline}
+.bub{border:2px solid;border-radius:16px 16px 16px 0;padding:10px}.bars2{font-size:40px;letter-spacing:12px;overflow:hidden}
+#pop{display:none;position:fixed;left:10px;right:10px;bottom:20%;background:#ffff00;color:#000;border:4px ridge red;padding:12px;text-align:center;z-index:7}
+.red{width:170px;height:170px;border-radius:50%;background:#e00;color:#fff;font-weight:700;border:8px outset #f55;display:block;margin:10px auto}
+.psst{display:block;margin:14px 0 0 auto;font-size:11px;opacity:.7}.s-course{--card:#fff3b0;--ink:#3a2a00}.s-mirror,.s-pass{--card:#000;--ink:#0f0}.s-moon{--card:#101040;--ink:#fff}.s-pill,.s-health{--card:#fff;--ink:#123}
+</style></head><body>
+<header><button onclick="go('home')">Домой</button><span id="hud"></span><button onclick="sleep()">Поспать час</button></header>
+<main><div class="page"><div id="url"></div><h1 id="h"></h1><div class="run"><span id="run"></span></div><div class="in"><p id="ds"></p><div id="c"></div></div><footer>Лучше всего смотрится в 800×600. Посетителей: <b id="cnt"></b><br>Сайт вечно в разработке 🚧</footer></div><p id="msg" role="status"></p></main>
+<div id="cop"></div><div id="end" role="dialog"></div>
+<script>
+let S={m:500,st:0,t:21,p:[],inv:[],d:0,v:0,sh:0,jail:0,win:0};
+try{Object.assign(S,JSON.parse(localStorage.usnet||'{}'))}catch(e){}
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let cur='home';
+function save(){try{localStorage.usnet=JSON.stringify(S)}catch(e){}}
+function say(t){$('msg').textContent=t}
+function hud(){$('hud').textContent='$'+S.m+' | '+('★'.repeat(S.st)||'чист')+' | '+String(S.t).padStart(2,'0')+':00'}
+/* эмодзи, слоган, описание, бегущая строка */
+const C={
+home:['🦅','Всемирная паутина, но только наша','Каталог проверенных сайтов. Проверенных кем, не уточняется.','Добро пожаловать! Вы 1 000 000-й посетитель! Снова!'],
+chirp:['🐦','Кричи, пока разрешают','Мнения граждан и оплаченные мнения корпораций.','Новое: галочка за $8. Уважение не входит.'],
+flame:['💘','Одиночество лечится подпиской','Анкеты проверены: все эти люди где-то существуют.','Гэри снова свободен!!!'],
+car:['🛻','Гараж дяди Вити','Подержанные машины с неподержанной биографией.','Документы потерялись. Все. Разом.'],
+locust:['🦗','Они вернутся через 17 лет','Если вы нашли эту страницу случайно, вы не случайны.','01001000 01001101 . . . слушай зерно . . .'],
+find:['🔎','Найдём всё, особенно вас','Поиск по всему интернету, то есть по пятнадцати сайтам.','Ваш прошлый запрос уже отправлен вашей маме.'],
+news:['📺','Паника в прямом эфире','Независимые новости, спонсируемые всеми сразу.','СРОЧНО: что-то случилось!!! Подробности после рекламы.'],
+bank:['🏦','Ваши деньги в надёжных карманах','Банк основан в 1998 году и дважды с тех пор спасён.','Комиссия за чтение этой строки: $0.99'],
+bull:['📈','Стань миллионером или кем получится','Биржа для тех, кому казино кажется скучным.','BurgerBaron растёт! Падает! Растёт!'],
+sue:['⚖️','Ударился? Засуди!','Адвокат с дипломом, почти настоящим.','Первая консультация бесплатно, вторая по цене дома.'],
+med:['🏥','Болейте ответственно','Страхование для людей с отличным здоровьем.','Чихнули? Это уже было до полиса.'],
+shop:['📦','Всё ненужное с доставкой','Крупнейший склад вещей, о которых вы пожалеете.','РАСПРОДАЖА: цены подняты и тут же снижены!'],
+arms:['🎆','Свобода в удобной упаковке','Товары для пикника в конце света.','Купи два гриля и не спрашивай зачем.'],
+vote:['🗳️','Ваш голос очень важен для статистики','Официальный неофициальный сайт выборов.','Явка 112%!'],
+beg:['🥺','Потому что страховки нет','Народные сборы на то, что должно быть бесплатным.','Поделись ссылкой вместо денег (не помогает).'],
+rest:['⚰️','Отдохнёте наконец','Семейное бюро. Семья в основном в ассортименте.','Акция: второй гроб в подарок.']};
+function draw(){const s=P[cur],c=C[cur];$('h').innerHTML='<i>'+c[0]+'</i>'+s[0]+'<small>'+c[1]+'</small>';$('h').style.background='repeating-linear-gradient(45deg,'+s[1]+' 0 18px,#0004 18px 36px),'+s[1];$('url').textContent='🌐 http://www.'+(cur=='home'?'usnet':cur)+'.com';$('ds').textContent=c[2];$('run').textContent=c[3];$('cnt').textContent=String(1776+S.t*13+cur.length*101).padStart(6,'0');$('c').parentNode.className='page s-'+cur;$('c').innerHTML=s[2]();hud();save()}
+function go(k){cur=k;say('');draw();scrollTo(0,0)}
+function sleep(){S.t=(S.t+1)%24;draw()}
+function pay(n){if(S.m<n){say('Недостаточно средств. Бедность у нас не оплачивается.');return false}S.m-=n;return true}
+function heat(n){S.st=Math.max(0,Math.min(5,S.st+n));if(S.st==5)bust()}
+const it=a=>a.map(x=>'<div class="item">'+x+'</div>').join('');
+const btn=(t,f)=>'<button onclick="'+f+'">'+t+'</button>';
+function act(cost,msg,h){if(!pay(cost))return;heat(h||0);draw();say(msg)}
+
+/* Chirper */
+function post(){const v=$('tw').value.trim();if(!v)return;S.p.unshift(v);if(/фбр|правительств|президент|налог/i.test(v)){heat(1);draw();say('Ваш пост прочитали. Не только подписчики.')}else draw()}
+const feed=['<b>@TrustUs ✔</b><br>Заботимся о каждом вашем центе. Особенно о последнем.','<b>@TrustUs ✔</b><br>Если кредит пугает, возьмите второй.','<b>@TrustUs ✔</b><br>Ребята из отдела взысканий передают привет вашей маме.','<b>@TrustUs ✔</b><br>Не храните деньги дома: дом тоже наш.','<b>@TrustUs ✔</b><br>Ответственность? Это не к нам.','<b>@BurgerBaron ✔</b><br>Теперь до 4% говядины. Мы вас услышали.','<b>@FreedomArms ✔</b><br>Наши молитвы с вами. Промокод PRAYERS.','<b>@dave_from_ohio</b><br>Скорая стоила $4000. В следующий раз поеду на автобусе.'];
+/* FlameMatch */
+const dates=['<b>Брэд, 34</b><br>Криптоинвестор. Живу у мамы стратегически.','<b>Тиффани, 29</b><br>Ищу мужчину со страховкой. Стоматология обязательна.','<b>Клетус, 47, агроном</b><br>Мои любимые числа: 14 16 13 25 10 20. Буквы тоже люблю, все 33.','<b>Гэри, 61</b><br>Вдовец. Четырежды. Не люблю вопросы.'];
+function swipe(like){const n=S.d%4;S.d++;draw();if(like)say(n==3?'Мэтч! Гэри уже спрашивает про ваше завещание.':'Мэтч! Вам прислали ссылку на инвестиционный курс.')}
+/* Саранча */
+function solve(){const a=$('an').value.toLowerCase().replace(/[^а-я]/g,'');if(a!='зерномолчит')return say('Саранча молчит. Банк говорит по первым буквам, агроном считает, пугало знает время.');if(S.t!=0)return say('Слова верные. Время нет.');S.win=1;S.m+=1776;draw()}
+function find(){const q=$('q').value.toLowerCase();const r=Object.keys(P).filter(k=>k!='home'&&(P[k][0]+P[k][3]).toLowerCase().includes(q));$('r').innerHTML=r.length?r.map(k=>btn(P[k][0],"go('"+k+"')")).join(' '):'Ничего. Возможно, это уже засекретили.'}
+/* полиция */
+let tm;
+function bust(){S.jail=1;S.st=5;save();let n=30;const c=$('cop');c.style.display='block';
+c.innerHTML='<h2>САЙТ ЗАБЛОКИРОВАН</h2><p>Департамент Подозрительной Активности уже выехал.<br>★★★★★</p><p>Агент Миллер: «Не закрывайте вкладку. Мы паркуемся».</p><p id="cd"></p>'+btn('Дать взятку $200','free(200)')+' '+btn('Адвокат Sue4You $100 (50/50)','lawyer()')+'<p id="cm"></p>';
+clearInterval(tm);tm=setInterval(()=>{$('cd').textContent=n>0?'Отсидка: '+n+' сек':'';if(n--<=0)free(0)},1000)}
+function free(x){if(S.m<x)return $('cm').textContent='Агент не берёт мелочь.';S.m-=x;S.jail=0;S.st=0;clearInterval(tm);$('cop').style.display='none';go('home')}
+function lawyer(){if(S.m<100)return $('cm').textContent='Адвокат уже повесил трубку.';S.m-=100;if(Math.random()<.5)free(0);else $('cm').textContent='Адвокат проиграл и выставил счёт.'}
+
+/* имя, цвет, страница, ключевые слова */
+const P={
+home:['USNet','#14213d',()=>Object.keys(P).slice(1).map(k=>'<button class="tile" style="border-left:10px solid '+P[k][1]+'" onclick="go(\''+k+'\')"><i>'+C[k][0]+'</i><span>'+P[k][0]+'<small>'+C[k][1]+'</small></span></button>').join(''),''],
+chirp:['Chirper','#1877b8',()=>'<input id="tw" maxlength="200" placeholder="Что вас бесит?">'+btn('Чирикнуть','post()')+it(S.p.map(t=>'<b>@you</b><br>'+esc(t)).concat(feed)),'твиты новости посты'],
+flame:['FlameMatch','#d6336c',()=>it([dates[S.d%4]])+btn('Мимо','swipe(0)')+' '+btn('Нравится','swipe(1)'),'знакомства тиндер любовь'],
+car:['Свободная Машина','#b35900',()=>'<p>Скачай пикап бесплатно. Правительство скрывает этот метод!</p>'+btn('СКАЧАТЬ ПИКАП','bust()'),'бесплатно машина пикап'],
+locust:['Саранча 1776','#000',()=>S.win?'<p><b>Ты прошёл первую дверь.</b> Зерно заговорило: «Следующий урожай на кладбище». Награда: $1776.</p>':'<p>Мы ищем тех, кто читает между строк. Банк говорит правду только по первым буквам.</p><input id="an" placeholder="Пароль">'+btn('Сказать','solve()'),'загадка цикада тайна'],
+find:['Findit','#2b8a3e',()=>'<input id="q" placeholder="Как вылечить перелом дома">'+btn('Найти','find()')+'<div id="r"></div>','поиск'],
+news:['Eagle News','#a4161a',()=>it(['<b>Кого бояться сегодня: соседей с велосипедом</b>','<b>Эксперт: паника полезна для экономики</b>',S.jail||S.win?'<b>Неизвестный гражданин привлёк внимание властей</b>':'<b>В стране всё спокойно. Подозрительно спокойно</b>']),'новости'],
+bank:['TrustUs Bank','#0b4f6c',()=>'<p>Баланс: $'+S.m+'</p>'+btn('Кредит $300','S.m+=300;draw();say(\'Теперь ваши внуки наши клиенты.\')')+' '+btn('Проверить баланс $5',"act(5,'Да, деньги всё ещё не ваши.')"),'банк деньги кредит'],
+bull:['Bullz','#5f3dc4',()=>{return '<p>Акции BurgerBaron у вас: '+S.sh+'. Цена $'+price()+', меняется каждый час.</p>'+btn('Купить','trade(1)')+' '+btn('Продать','trade(-1)')},'биржа акции'],
+sue:['Sue4You','#7f5539',()=>'<p>Судитесь с кем угодно за $50.</p>'+btn('Подать иск на BurgerBaron','sue()'),'адвокат суд'],
+med:['MediCorp','#0c8599',()=>it(['Пластырь: $340','Роды: $18 000','Сочувствие: не покрывается'])+btn('Купить полис $90',"act(90,'Полис активен. Он не покрывает ничего из случившегося.')"),'страховка здоровье'],
+shop:['Amazin','#e67700',()=>it(['<b>Пугало «Фермер»</b> '+btn('$40',"buy('пугало',40)")+'<br><small>Отзыв: «Три звезды. ТСОРСЪЯ». Три, запомните, три. Цезарь бы оценил.</small>','<b>Банка воздуха свободы</b> '+btn('$15',"buy('воздух',15)")+'<br><small>Отзыв: «Пустая».</small>'])+'<p>Куплено: '+(S.inv.join(', ')||'ничего')+'</p>','магазин пугало'],
+arms:['FreedomArms','#495057',()=>it(['Тактический гриль','Бронежилет для хомяка','Набор «Конец света, семейный»'])+btn('Подписаться на тревожную рассылку',"say('Тревога! Купон на 2% сгорает через 8 секунд.')"),'оружие выживание'],
+vote:['Vote-O-Matic','#1c3f94',()=>'<p>Голосов принято: '+S.v+'. Учтено: 0.</p>'+btn('За Старого',"S.v++;draw()")+' '+btn('За Очень Старого',"S.v++;draw()")+' '+btn('Купить победу $1000',"act(1000,'Демократия доставлена.')"),'выборы голосование'],
+beg:['GoBegMe','#099268',()=>it(['Сбор на инсулин: собрано $12 из $9000','Яхта для гендиректора MediCorp: собрано 140%'])+btn('Пожертвовать $10',"act(10,'Спасибо! $4 ушли площадке на доброту.')"),'донат помощь'],
+rest:['Eternal Rest','#343a40',()=>it(['<b>Хэнк П.</b> Спорил с навигатором до последнего.','<b>Линда К.</b> Дождалась ответа страховой. Почти.'])+btn('Тариф «Эконом: картон» $60',"act(60,'Картон забронирован. Дождь не включён.')"),'похороны кладбище']};
+function buy(n,c){if(!pay(c))return;S.inv.push(n);draw();say('Доставим. Когда-нибудь.')}
+function price(){return 20+(S.t*37)%61}
+function trade(d){const p=price();if(d>0){if(!pay(p))return}else{if(!S.sh)return say('Продавать нечего.');S.m+=p}S.sh+=d;draw()}
+function sue(){if(!pay(50))return;const w=Math.random()<.3;if(w)S.m+=200;draw();say(w?'Победа! $200 за моральный ущерб от булки.':'Проигрыш. BurgerBaron подаёт встречный иск.')}
+const msgq=t=>"say('"+t+"')";
+P.chirp[2]=()=>'<input id="tw" maxlength="200" placeholder="Что вас бесит?">'+btn('Чирикнуть','post()')+S.p.map(t=>'<div class="item"><span class="av">🙂</span><div><b>@you</b><br>'+esc(t)+'</div></div>').concat(feed.map((t,i)=>'<div class="item"><span class="av">'+['🏦','🏦','🏦','🏦','🏦','🍔','🦅','🚑'][i]+'</span><div>'+t+'<br><small>🔁 '+(i*37+4)+' ❤️ '+(i*91+12)+'</small></div></div>')).join('');
+P.flame[2]=()=>'<div class="prof"><i>'+['🧢','💅','👨‍🌾','👴'][S.d%4]+'</i>'+dates[S.d%4]+'</div>'+btn('✖ Мимо','swipe(0)')+' '+btn('❤ Нравится','swipe(1)');
+P.car[2]=()=>'<h2>⚠️ ВЫ ВЫИГРАЛИ ПИКАП ⚠️</h2><button class="big" onclick="bust()">⬇ СКАЧАТЬ ⬇</button><p>Без вирусов*<br><small>*вирусы включены бесплатно</small></p>';
+const oldL=P.locust[2];P.locust[2]=()=>'<p>&gt; соединение установлено_</p>'+oldL();
+P.find[2]=()=>'<div class="logo">Findit!</div><input id="q" placeholder="Как вылечить перелом дома">'+btn('Найти','find()')+' '+btn('Мне повезёт','bust()')+'<div id="r"></div>';
+P.news[2]=()=>'<div class="lead">'+(S.jail||S.win?'Гражданин привлёк внимание властей':'В стране подозрительно спокойно')+'</div><div class="cols"><p><b>Кого бояться:</b> соседей с велосипедом. Они что-то крутят.</p><p><b>Эксперт:</b> паника полезна для экономики, особенно его.</p><p><b>Погода:</b> местами свобода.</p></div>';
+P.bank[2]=()=>'<table><tr><th>Счёт</th><th>Сумма</th></tr><tr><td>Ваши деньги (пока)</td><td>$'+S.m+'</td></tr><tr><td>Уважение банка</td><td>$0</td></tr></table>'+btn('Кредит $300',"S.m+=300;draw();say('Ваши внуки теперь наши клиенты.')")+' '+btn('Выписка $5',"act(5,'Деньги всё ещё не ваши.')");
+P.bull[2]=()=>'<p>BURG $'+price()+' | у вас: '+S.sh+'</p><div class="bars">'+[...Array(14)].map((_,i)=>{const h=20+((S.t-13+i+24)%24*37)%61;return '<b style="height:'+h+'px;background:'+(h>50?'#2c6':'#e44')+'"></b>'}).join('')+'</div>'+btn('BUY','trade(1)')+' '+btn('SELL','trade(-1)');
+P.sue[2]=()=>'<h2>Контора «Засудим всех»</h2><p>★ Выиграли 3 дела из 900 ★<br>Ваша боль — наш ремонт на кухне.</p>'+btn('Иск к BurgerBaron, $50','sue()');
+P.med[2]=()=>'<table><tr><th>Услуга</th><th>Цена</th></tr><tr><td>🩹 Пластырь</td><td>$340</td></tr><tr><td>👶 Роды</td><td>$18 000</td></tr><tr><td>🤗 Сочувствие</td><td>не покрывается</td></tr></table>'+btn('Купить полис $90',"act(90,'Полис не покрывает ничего из случившегося.')");
+P.shop[2]=()=>'<div class="g"><div class="prod"><i>🧑‍🌾</i>Пугало «Фермер»<br>★★★☆☆<br>'+btn('$40',"buy('пугало',40)")+'</div><div class="prod"><i>🫙</i>Воздух свободы<br>★☆☆☆☆<br>'+btn('$15',"buy('воздух',15)")+'</div></div><p><b>Отзыв о пугале:</b> «Три звезды. ТСОРСЪЯ». Три, запомните, три. Цезарь бы оценил.</p><p>🛒 '+(S.inv.join(', ')||'корзина пуста')+'</p>';
+P.arms[2]=()=>it(['🔥 Тактический гриль: жарит по координатам','🐹 Бронежилет для хомяка','🥫 Набор «Конец света, семейный»'])+btn('ВСТУПИТЬ В РАССЫЛКУ',msgq('ТРЕВОГА! Купон на 2% сгорает через 8 секунд.'));
+P.vote[2]=()=>'<div class="g"><div class="prod"><i>👴</i>Старый<br>'+btn('☑ Голос',"S.v++;draw()")+'</div><div class="prod"><i>🧟</i>Очень Старый<br>'+btn('☑ Голос',"S.v++;draw()")+'</div></div><p>Принято: '+S.v+'. Учтено: 0.</p>'+btn('Купить победу $1000',"act(1000,'Демократия доставлена.')");
+P.beg[2]=()=>'<p><b>💉 Инсулин для Боба</b><br><progress value="12" max="9000"></progress>$12 из $9000</p><p><b>🛥 Яхта директору MediCorp</b><br><progress value="1" max="1"></progress>собрано 140%</p>'+btn('Пожертвовать $10',"act(10,'$4 ушли площадке на доброту.')");
+P.rest[2]=()=>'<div class="tomb"><b>Хэнк П.</b><br>Спорил с навигатором до последнего</div><div class="tomb"><b>Линда К.</b><br>Почти дождалась ответа страховой</div>'+btn('Тариф «Картон» $60',"act(60,'Картон забронирован. Дождь не включён.')");
+/* Живой Chirper */
+const pick=a=>a[Math.random()*a.length|0];
+const cover='<svg viewBox="0 0 520 170" role="img" aria-label="Птица кричит в мегафон под камерой слежки" style="display:block;width:100%"><rect width="520" height="170" fill="#7cc6ee"/><circle cx="455" cy="40" r="24" fill="#ffd93b"/><path d="M0 150V105h35v20h25V80h40v50h30v-25h45v45zM340 150v-40h30V90h35v35h40v-20h40v20h35v25z" fill="#4a8fbf"/><path d="M0 132Q260 160 520 128" fill="none" stroke="#14213d" stroke-width="4"/><g stroke="#14213d" stroke-width="4" stroke-linejoin="round"><path d="M88 108L45 90l12 30-14 14 52-5z" fill="#1565a0"/><ellipse cx="140" cy="100" rx="55" ry="44" fill="#1d9bf0"/><path d="M112 98q25 40 55 5-30 5-55-5z" fill="#1565a0"/><circle cx="160" cy="80" r="13" fill="#fff"/><path d="M188 85l30 4-28 9z" fill="#ffb000"/><path d="M214 88l66-34v72l-66-30z" fill="#e63946"/><ellipse cx="280" cy="90" rx="9" ry="36" fill="#fff"/><path d="M125 143v8M158 142v8" fill="none"/><path d="M406 0v30" fill="none"/><path d="M370 30h66v30h-66z" fill="#d4d0c8"/><path d="M370 34l-18 11 18 11z" fill="#555"/></g><circle cx="164" cy="80" r="5" fill="#000"/><circle cx="424" cy="45" r="5" fill="#e00"/><path d="M143 62l32 7" stroke="#000" stroke-width="5"/><path d="M298 65q14 25 0 50M314 52q24 38 0 76" fill="none" stroke="#fff" stroke-width="5"/><text x="12" y="44" font="italic bold 38px Georgia,serif" fill="#fff" stroke="#14213d" stroke-width="5" paint-order="stroke">Chirper</text></svg>';
+const faces={TrustUs:'🏦',BurgerBaron:'🍔',FreedomArms:'🦅',dave_from_ohio:'🚑',patriot_1776:'🤠',karen_hoa:'💇',agent_miller:'🕶️',you:'🙂'};
+let uid=0;
+const mk=(who,text,likes)=>({id:++uid,who,text,likes:likes??(Math.random()*900|0),re:Math.random()*90|0,liked:0,reed:0});
+const tl=S.p.map(t=>mk('you',esc(t),0)).concat(feed.map(f=>{const m=f.match(/@(\w+).*?<br>(.*)/);return mk(m[1],m[2])}));
+const fresh=Object.entries({"patriot_1776": "Птицы вернулись на подзарядку. Совпадение?|Купил флаг побольше, чтобы накрывать им долги.|Мой тостер слушает. Я шепчу ему рецепты.|Отказался от Wi-Fi. Пишу это силой воли.|Луна подозрительно круглая. Кто заказывал?|Прививаю детям свободу: ночуют во дворе.|Голуби переглядываются. Я всё записал.|Светофор указывал мне, что делать. Не на того напал.|Закопал сбережения. Забыл где. Банк не найдёт, я тоже.|Метеоролог снова знал про дождь заранее. Откуда?|Заклеил камеру, микрофон и на всякий случай окно.|Мой пикап скачался до колеса.|Не доверяю воде: она прозрачная специально.|Налоговая прислала письмо. Я прислал орла.|Купил бункер. Оказался чужой погреб.|Кто придумал понедельник и сколько ему заплатили?|Мой кот работает на кого-то. Корм тот же, взгляд другой.|Читаю между строк. Там реклама.|Плачу только наличными. Их тоже нарисовало правительство.|Выключил телефон, чтобы рассказать вам об этом.", "karen_hoa": "Ваш почтовый ящик оскорбительно бежевый.|Дети смеялись после 18:00. Протокол составлен.|Трава соседа выше на полдюйма. Это война.|Кто разрешил этому облаку стоять над моим участком?|Оштрафовала белку за самовольное строительство.|Ваши рождественские огни слишком радостные.|Позвала менеджера. Пришёл президент ассоциации, это я.|Мусорный бак был виден с улицы семь минут.|Ввела взнос за вид на мой газон.|Собака лаяла без письменного согласования.|Покрасили дверь в красный? Покрасите обратно.|На барбекю пахло весельем. Вызвала инспектора.|Замерила ваш забор, пока вы спали.|Новое правило: одуванчики выселяются за сутки.|Сосед улыбнулся мне. Подала жалобу на харассмент.|Ваш гном смотрит в мою сторону.|Собрание жильцов перенесено на 6 утра для вашего неудобства.|Запретила снег на подъездных дорожках.|Подписала петицию против себя и отклонила.|Качели скрипят не в той тональности.", "dave_from_ohio": "Чихнул. Счёт пришёл раньше платка.|Вырвал зуб дверью. Сэкономил на двери соседа.|Скорая спросила карту. Я сказал, что дойду.|Работаю на трёх работах, чтобы оплатить дорогу на них.|Нашёл доллар. Медицинский счёт нашёл меня.|Гипс из малярного скотча держится третью неделю.|Страховая покрыла всё, кроме моего случая.|Начальник дал отпуск: обед без телефона.|Сдал плазму, купил бензин. Круговорот.|Купил дом мечты. Это был рендер.|Аптечка: лёд, скотч и надежда.|Подорожали яйца. Завёл курицу. Курица просит страховку.|Мне повысили зарплату на 11 центов. Отмечаю водой.|Врач по телефону сказал перезагрузить колено.|Выиграл бесплатный круиз. Уже должен $900.|Мой ретирментный план называется лотерея.|Сломал ногу в прыжке от радости. Больше не радуюсь.|Отдал чаевые банкомату. Он ждал.|Машина завелась. Лучший день года.|Кто-нибудь знает, аппендикс сам рассасывается?", "BurgerBaron": "Новинка: бургер со вкусом бургера.|Мы убрали сыр и оставили цену.|Наши работники улыбаются по расписанию.|Картошка теперь поштучно.|Котлета прошла проверку котлетой.|Дети едят бесплатно, если платят.|Мороженый аппарат сломан в знак традиции.|Соус за $2. Свобода выбора.|Размер XXL теперь называется детским.|Мы за экологию: порции стали меньше.|Салат в меню есть. Юридически.|Приходите ночью, мы тоже не спим и не хотим.|Подписка на ананас в бургере. Отписки нет.|Новый секретный ингредиент секретен и от нас.|Бургер на фото несовершеннолетнему не продаётся: его не существует.", "FreedomArms": "Гриль с прицелом: стейк не уйдёт.|Фейерверк «Тихий вечер», слышно в трёх штатах.|Камуфляж для дивана. Жена не найдёт.|Бункер в рассрочку: конец света не отменяет платежи.|Рюкзак выживальщика: внутри ещё один рюкзак.|Арбалет для открывания чипсов.|Носки тактические. Обычные, но дороже.|Тушёнка урожая 1998 года, выдержанная.|Каска для семейных ужинов.|Купи три фонаря, получи темноту.|Наши мысли с вами, наши цены тоже.|Огнемёт для снега временно снят с картинки.", "agent_miller": "Какая чудесная погода для откровенности.|Я не слежу. Я просто всегда рядом.|Ваш пароль слабый. Мне было даже неловко.|Кто вчера гуглил «как исчезнуть»? Просто интересуюсь.|Поставил лайк из фургона.|С днём рождения. Вы не говорили, мы знаем.|Вы забыли выключить плиту.|Ищу друзей с подробными планами на вечер.|Мой фургон «Цветы» принимает заказы. Цветов нет.|Расскажите о соседях. Это для стихов.|Ваш черновик был лучше.|Обычный гражданин в чёрном костюме спрашивает: всё хорошо?", "TrustUs": "Комиссия за отсутствие комиссии: $3.|Ваш долг скучал по вам.|Мы открыли новый офис на ваши деньги.|Просрочка? Обнимем процентами.|Банкомат теперь берёт чаевые."}).flatMap(([w,v])=>v.split('|').map(t=>[w,t])).concat([["patriot_1776", "Орёл на купюре подмигнул."], ["patriot_1776", "Сделал шапочку из фольги с козырьком."], ["patriot_1776", "Микроволновка пищит морзянкой."], ["patriot_1776", "Отменил вторники у себя во дворе."], ["patriot_1776", "Почтальон ходит по расписанию. Подозрительно."], ["patriot_1776", "Моя тень повторяет за мной. Агент."], ["patriot_1776", "Флешку закопал под флагом."], ["patriot_1776", "Радио играет ту самую песню. Они знают."], ["karen_hoa", "Штраф за тюльпаны неуставного оттенка."], ["karen_hoa", "Ваша лужа не согласована."], ["karen_hoa", "Запретила эхо после девяти."], ["karen_hoa", "Проверила линейкой снеговика."], ["karen_hoa", "Ваш коврик «Добро пожаловать» вводит в заблуждение."], ["karen_hoa", "Птичий домик признан второй недвижимостью."], ["karen_hoa", "Подала в суд на закат за яркость."], ["karen_hoa", "Жалюзи открыты неодинаково."], ["dave_from_ohio", "Купил бинт по подписке."], ["dave_from_ohio", "Рентген дорогой, посветил фонариком."], ["dave_from_ohio", "Спина болит с 2009, жду акции."], ["dave_from_ohio", "Обед: кетчуп и воображение."], ["dave_from_ohio", "Устроился курьером доставлять себе счета."], ["dave_from_ohio", "Очки склеил жвачкой, вижу мятно."], ["dave_from_ohio", "Сдал диван в аренду самому себе."], ["dave_from_ohio", "Отпраздновал погашение пени за пени."], ["BurgerBaron", "Теперь с настоящим изображением помидора."], ["BurgerBaron", "Булка выдерживает падение с крыши."], ["BurgerBaron", "Коктейль густой, как наши договоры."], ["BurgerBaron", "Окно выдачи выдаёт не всё."], ["BurgerBaron", "Лук входит в стоимость слёз."], ["BurgerBaron", "Купон действует вчера."], ["BurgerBaron", "Мы услышали жалобы и сделали музыку громче."], ["BurgerBaron", "Напиток среднего размера вмещает семью."], ["FreedomArms", "Спальник с карманом для гриля."], ["FreedomArms", "Компас всегда показывает на наш магазин."], ["FreedomArms", "Дрон для поиска пульта."], ["FreedomArms", "Консервный нож. Консервы отдельно."], ["agent_miller", "Ваш кот дал показания."], ["agent_miller", "Не оборачивайтесь, это сюрприз."], ["agent_miller", "Нравятся новые шторы. Изнутри тоже."], ["agent_miller", "Молчите? Так и запишем."]]).sort(()=>Math.random()-.5);
+const replies="Подписываюсь под каждым вторым словом.|Это фотошоп.|Мой дядя так же говорил, теперь его не найти.|Удали, пока не стало популярным.|Докажи, что ты не голубь.|Первый!|Ратио.|Вы это серьёзно или за деньги?|Продаю курс на эту тему.|А пруфы в платной версии?|Я врач из интернета и запрещаю.|Сосед, это ты?|Жиза. Счёт приложить?|Модератор уже выехал.|Пост одобрен ассоциацией жильцов. Шутка, оштрафованы.|Поддерживаю, но анонимно.|Где мой пикап?|Это всё из-за птиц.|Сделал скриншот для суда.|Мысли и молитвы.|Купите наш бургер и забудьте.|Звучит как налогооблагаемое.|Мама, не позорь меня.|Отличный пост. Купите крипту.|Вы нарушаете тишину шрифтом.|Согласен на 4%, остальное соя.|Кто вам платит и берут ли ещё?|Распечатал и повесил в бункере.|Адвокат на линии, не двигайтесь.|Это признание?|Наконец кто-то это сказал, и зря.|Перечитал три раза, стало хуже.|Лайк из вежливости и страха.|Репостнул бывшей.|Заберите у него интернет.|Так и запишем.|Страховка этот ответ не покрывает.|Я плакал, а это платно.|Где кнопка «развидеть»?|Бабушка переслала это всем.".split('|').concat(["Звучит как реклама кредита.", "Я это видел во сне соседа.", "Жду вторую часть.", "Пруф или штраф.", "Агент, это не мой друг.", "Моя газонокосилка согласна.", "Запостите ещё раз, я моргнул.", "Всё так, кроме букв.", "Нейросеть бы так не опозорилась.", "Отправил это своему психологу. Он вышел из сети.", "Плюсую, минусую, плачу налог.", "Сильно. Неправда, но сильно.", "Где вы это скачали?", "Куплю ваш аккаунт за два купона.", "Это против правил жильцов."]);
+replies.push(...["Занесите это в протокол.", "Я бы поспорил, но тариф кончился.", "Подтверждаю, я там был фургоном.", "Это мой пост, только хуже.", "Теперь я боюсь холодильника.", "Дайте ссылку на кредит.", "Не читал, но возмущён.", "Прочитал дважды, взяли как за два.", "Орёл одобряет.", "Голуби уже переслали.", "Вы из какого отдела?", "Уважаю, но блокирую.", "Жду извинений от всех.", "Так вот куда делся пикап.", "Моя мама считает иначе и громче.", "Сохранил на случай апокалипсиса."]);
+let next=0;
+const clue=tl.filter(p=>p.who=='TrustUs'&&feed.some(f=>f.includes(p.text)));
+const shown=()=>{const a=tl.slice(0,30);return a.concat(clue.filter(p=>!a.includes(p)))};
+function card(p){return '<div class="item"><span class="av">'+faces[p.who]+'</span><div style="flex:1;min-width:0;overflow-wrap:anywhere"><b>@'+p.who+'</b><br>'+p.text+'<br>'+btn('💬🔁 '+p.re,'react('+p.id+",'re')")+' '+btn((p.liked?'❤️ ':'🤍 ')+p.likes,'react('+p.id+",'like')")+'</div></div>'}
+function paint(){const e=$('tl');if(e)e.innerHTML=shown().map(card).join('')}
+function react(id,k){const p=tl.concat(clue).find(x=>x.id==id);if(k=='like'){p.liked^=1;p.likes+=p.liked?1:-1}else{p.reed^=1;p.re+=p.reed?1:-1}paint()}
+function post(){const v=$('tw').value.trim();if(!v)return;S.p.unshift(v);tl.unshift(mk('you',esc(v),0));$('tw').value='';save();paint();
+const mine=tl[0];
+[1500,4000].forEach((ms,i)=>setTimeout(()=>{mine.likes+=1+(Math.random()*40|0);mine.re++;tl.unshift(mk(pick(['patriot_1776','karen_hoa','dave_from_ohio']),'<small>в ответ @you</small><br>'+pick(replies)));paint();if(cur=='chirp')say('🔔 Вам ответили')},ms));
+if(/фбр|правительств|президент|налог/i.test(v)){heat(1);hud();say('Ваш пост прочитали. Не только подписчики.')}}
+P.chirp[2]=()=>'<input id="tw" maxlength="200" placeholder="Что вас бесит?" onkeydown="if(event.key==\'Enter\')post()">'+btn('Чирикнуть','post()')+'<p><b>В тренде:</b> #ПтицыНеНастоящие, #КредитЭтоСвобода, #ГдеМойПикап</p><p><small id="ty">Кто-то печатает…</small></p><div id="tl">'+shown().map(card).join('')+'</div>';
+setInterval(()=>{if(cur!='chirp'||document.hidden||S.jail)return;const f=fresh[next++%fresh.length];tl.unshift(mk(f[0],f[1]));if(tl.length>40)tl.pop();paint()},7000);
+setInterval(()=>{if(cur!='chirp')return;tl.slice(0,8).forEach(p=>{if(Math.random()<.4)p.likes+=1+(Math.random()*5|0)});paint()},3000);
+const baseDraw=draw;
+draw=function(){baseDraw();if(cur=='chirp'){$('h').innerHTML=cover;$('h').style.cssText='padding:0;background:none;text-shadow:none;line-height:0'}else $('h').style.cssText='background:'+$('h').style.background};
+/* v3: механики */
+const G=S.g=Object.assign({debt:0,bm:0,head:'',car:null,hp:0,ep:'',camp:0,fund:0,ads:0},S.g||{});
+const R=()=>Math.random(),rnd=n=>R()*n|0,sel=(id,a)=>'<select id="'+id+'">'+a.map(x=>'<option>'+x+'</option>').join('')+'</select>';
+const win=(t,b)=>'<div class="win"><div class="bar">'+t+'</div>'+b+'</div>';
+const up=t=>{draw();if(t)say(t)};
+const wx=()=>['🌧 кислотная морось','🌤 свобода, местами','🌪 торнадо из купонов','🦗 осадки: саранча','☀️ +41, асфальт течёт'][S.t%5];
+/* главная */
+function monkey(){S.m+=5;G.ads++;up(G.ads<5?'Вы ударили обезьяну! +$5':(heat(1),'Обезьяна подала заявление.'))}
+function dodge(e){e.style.transform='translate('+(rnd(160)-80)+'px,'+(rnd(60)-30)+'px)';if(++G.hp>3){e.parentNode.parentNode.remove();G.hp=0}}
+P.home[2]=()=>'<div class="g">'+win('Погода',wx()+'<br><small>Завтра хуже. Спонсор: MediCorp</small>')+win('Гороскоп',['Не подписывайте ничего.','Вас ждёт дальняя дорога в суд.','Звёзды требуют $8.'][S.t%3])+'</div>'
++'<button class="ban" onclick="monkey()">🐒 УДАРЬ ОБЕЗЬЯНУ И ВЫИГРАЙ $5!!!</button>'
++win('⚠ Срочное окно','Горячие бабушки вяжут в вашем районе! <button onclick="dodge(this)">✖</button>')
++(G.head?win('Молния',G.head):'')
++tiles()+'<button class="ban b2" onclick="go(\'lol\')">🍭 ЗАПРЕЩЁННАЯ РАДОСТЬ. ПОЛИЦИИ ТУТ НЕТ →</button>';
+/* машины: гараж */
+const cars=[['🛻 Пикап шерифа',900,2],['🚐 Фургон «Цветы»',600,2],['🚗 Седан бухгалтера',250,1],['🚜 Трактор мэра',450,1]];
+function boost(i){G.car={i,clean:0};heat(cars[i][2]);up('Дядя Витя: «Откуда тачка, не знаю и знать не хочу».')}
+function job(n){const c=G.car;if(c.clean&n)return;if(!pay(n==1?60:90))return;c.clean|=n;up('Сделано. Почти не заметно.')}
+function fence(){const c=G.car,v=cars[c.i][1],p=[.25,.55,.6,1][c.clean];G.car=null;S.m+=v*p|0;if(c.clean<3&&R()<.4){heat(1);up('Покупатель узнал машину. Это был хозяин.')}else up('Продано за $'+(v*p|0))}
+P.car[2]=()=>'<p>Гараж дяди Вити. «Всё честно отжато».</p>'+(G.car?win(cars[G.car.i][0],'Номера: '+(G.car.clean&1?'свежие':'родные 😬')+'<br>Краска: '+(G.car.clean&2?'«мышиная»':'приметная 😬')+'<br>'+btn('Перебить $60','job(1)')+btn('Перекрасить $90','job(2)')+btn('💰 Сбыть','fence()')):cars.map((c,i)=>'<div class="item">'+c[0]+' до $'+c[1]+' '+'★'.repeat(c[2])+' '+btn('«Одолжить»','boost('+i+')')+'</div>').join(''));
+/* новости: вы редактор */
+function pub(){const w=$('n1').value,d=$('n2').value;G.head=w+' '+d;G.bm=w=='BurgerBaron'?(d.startsWith('спас')?40:-15):0;if(w=='Агент Миллер')heat(2);up('Вся страна поверила. Проверьте биржу.')}
+P.news[2]=()=>'<div class="lead">'+(G.head||'Ваше имя в редакции: Главный по правде')+'</div>'+sel('n1',['BurgerBaron','TrustUs','Агент Миллер','Ваш сосед'])+sel('n2',['спас котёнка','ест котят','оказался голубем','отменил вторник'])+btn('🔴 В ЭФИР','pub()')+'<div class="cols"><p>Погода: '+wx()+'</p><p>Некролог: '+(G.ep||'вакантен')+'</p><p>Спрос на панику растёт.</p></div>';
+price=()=>Math.max(5,20+(S.t*37)%61+G.bm);
+/* банк: долг */
+function loan(){S.m+=300;G.debt+=400;up('Деньги ваши. Вы наши.')}
+function repay(){if(!pay(G.debt))return;G.debt=0;up('Банк расстроен.')}
+P.bank[2]=()=>win('Банкомат','<div class="scr">БАЛАНС $'+S.m+'<br>ДОЛГ $'+G.debt+'<br>растёт 10% в час</div>'+btn('Взять $300','loan()')+btn('Вернуть всё','repay()'))+'<p>Согласны на смс-рекламу?</p>'+btn('ДА','loan()')+' <button onclick="this.style.marginLeft=rnd(200)+\'px\'">нет</button>';
+const slp=sleep;sleep=()=>{G.debt=Math.ceil(G.debt*1.1);G.bm=Math.round(G.bm/2);slp();if(G.debt>1500){heat(2);say('Коллекторы дышат в трубку.')}};
+/* поиск: досье */
+function find(){const q=esc($('q').value||'всё');$('r').innerHTML=win('Найдено по запросу «'+q+'»: ВЫ','Денег: $'+S.m+'<br>Долг: $'+G.debt+'<br>Покупки: '+(S.inv.join(', ')||'подозрительно ничего')+'<br>Последний пост: '+esc(S.p[0]||'молчите, тоже улика')+'<br>Искали только что: '+q)}
+/* суд */
+function trial(){if(!pay(50))return;const who=$('d1').value,ev=$('d2').value,y=[0,0,0,0,0].map(()=>R()<(ev=='Плачущий орёл'?.8:ev=='Пугало'?.6:.3)),w=y.filter(x=>x).length>2;if(w)S.m+=who=='Самого себя'?100:250;draw();$('j').innerHTML=y.map(x=>x?'👍':'👎').join(' ')+'<br>'+(w?who+' проиграл!':'Присяжные уснули. Вы проиграли.')}
+P.sue[2]=()=>'<p>Ответчик</p>'+sel('d1',['BurgerBaron','Погоду','Луну','Самого себя'])+'<p>Улика</p>'+sel('d2',['Чек из химчистки','Пугало','Плачущий орёл'])+btn('⚖ Стукнуть молотком, $50','trial()')+'<h2 id="j">🧓👩🧔👵👨</h2>';
+/* медицина: зашей сам */
+let st=0;function stitch(e){e.textContent='✚';e.disabled=1;if(++st==6){S.m+=40;hud();say('Зашили сами! Сэкономлено $9000, выдано $40.')}}
+P.med[2]=()=>{st=0;return '<p>Самообслуживание. Зашейте рану до приезда счёта: <b id="bill">$0</b></p><div class="wound">'+[0,1,2,3,4,5].map(i=>'<button style="margin-top:'+rnd(50)+'px" onclick="stitch(this)">○</button>').join('')+'</div>'+btn('Новый пациент','draw()')};
+let bill=0;setInterval(()=>{if(cur=='med'&&st<6&&$('bill'))$('bill').textContent='$'+(bill+=rnd(900))},700);
+/* аукцион */
+let bid=10,me=0,left=0;
+function auc(){if(S.m<bid+10)return say('Не тянете.');if(!left)left=12;bid+=10;me=1;draw()}
+setInterval(()=>{if(!left)return;if(me&&R()<.25&&bid<120){bid+=10;me=0}if(!--left){if(me&&pay(bid)){S.inv.push('Зуб президента');save();say('Зуб ваш!')}else say('Лот увела бабушка.');bid=10;me=0}if(cur=='shop'&&$('au'))$('au').textContent=aut()},1000);
+const aut=()=>'$'+bid+(me?' (ваша)':'')+' | '+(left||'—')+' сек';
+const shop0=P.shop[2];P.shop[2]=()=>win('🔨 АУКЦИОН: зуб президента','<b id="au">'+aut()+'</b><br>'+btn('Ставка +$10','auc()'))+shop0();
+/* тир */
+function boom(e){const r=e.currentTarget.getBoundingClientRect(),s=document.createElement('span');s.textContent=['🎆','🎇','💥'][rnd(3)];s.style.cssText='position:absolute;font-size:'+(30+rnd(50))+'px;left:'+(e.clientX-r.left-30)+'px;top:'+(e.clientY-r.top-30)+'px';e.currentTarget.appendChild(s);if(++G.camp%10==0){heat(1);hud();say('Соседка Карен вызвала кого следует.')}}
+P.arms[2]=()=>'<p>Тест-драйв салюта: тыкайте в небо.</p><div class="sky" onclick="boom(event)"></div>';
+/* выборы */
+let v1=0,v2=0;function vt(x){S.v++;if(x)v2+=1+rnd(3);else v1+=1+rnd(3);if(R()<.3){const t=v1;v1=v2;v2=t;up('Голоса перепутаны ради стабильности.')}else up()}
+function runme(){if(!pay(200))return;up('Вы кандидат! Лозунг «'+esc($('sl').value||'Ну а что')+'». Уже есть компромат.')}
+P.vote[2]=()=>'<div class="g"><div class="prod"><i>👴</i>'+v1+'<br>'+btn('За Старого','vt(0)')+'</div><div class="prod"><i>🧟</i>'+v2+'<br>'+btn('За Очень Старого','vt(1)')+'</div></div><p>Учтено: 0</p><input id="sl" placeholder="Ваш лозунг">'+btn('Выдвинуться самому $200','runme()');
+/* сбор */
+function fund(){G.fund=1;up('Сбор открыт. Площадка берёт 90%.')}
+setInterval(()=>{if(G.fund&&cur=='beg'){G.fund+=rnd(30);if(G.fund>300){S.m+=30;G.fund=0;up('Собрано $300! Вам досталось $30.')}else up()}},2000);
+P.beg[2]=()=>'<p>Придумайте беду:</p><input id="bd" placeholder="Попугаю нужен юрист">'+btn('Открыть сбор','fund()')+(G.fund?'<progress max="300" value="'+G.fund+'"></progress>':'');
+/* кладбище */
+function carve(){G.ep=esc($('ep').value.trim());up('Высечено. Уже в новостях.')}
+P.rest[2]=()=>'<div class="tomb"><b>ВЫ</b><br>'+(G.ep||'место для вашей эпитафии')+'</div><input id="ep" maxlength="60" placeholder="Я только посмотреть">'+btn('Высечь','carve()');
+/* свайп пальцем и радио */
+let x0=0;const fl=P.flame[2];P.flame[2]=()=>'<p>Тащите анкету пальцем</p><div style="touch-action:pan-y" onpointerdown="x0=event.clientX" onpointerup="const d=event.clientX-x0;if(Math.abs(d)>50)swipe(d>0)">'+fl()+'</div>';
+function tune(v){$('rd').textContent=v==66?'…банк… первые буквы… агроном считает… пугало знает время…':'пшшш'.repeat(1+Math.abs(v-66)%4)}
+const lc=P.locust[2];P.locust[2]=()=>lc()+'<p>📻 Найдите частоту</p><input type="range" min="0" max="100" value="0" oninput="tune(+this.value)"><p id="rd">пшшш</p>';
+/* v4: биржа, Саранча-2, новые сайты, достижения, концовки */
+const T={b:['BurgerBaron','sh',65],m:['MediCorp','sm',90],f:['FreedomArms','sf',40]};
+S.sm=S.sm||0;S.sf=S.sf||0;S.a=S.a||{};S.end=S.end||{};G.used=G.used||{};
+if(!S.x){S.x={};for(const k in T)S.x[k]=[...Array(12)].map((_,i)=>T[k][2]+((11-i)*7)%19-((11-i)%2)*6)}
+const last=k=>S.x[k][S.x[k].length-1];
+const worth=()=>S.m+Object.keys(T).reduce((s,k)=>s+S[T[k][1]]*last(k),0)-G.debt;
+const move=(k,p)=>S.x[k][S.x[k].length-1]=Math.max(5,Math.round(last(k)*(1+p/100)));
+/* каждый источник двигает рынок не чаще раза в час */
+function shock(k,p,why,src){if(G.used[src])return;G.used[src]=1;move(k,p);save();say('📉📈 '+why+': '+T[k][0]+' '+(p>0?'+':'')+p+'%')}
+price=()=>last('b');
+function deal(k,d){const p=last(k),f=T[k][1];if(d>0){if(!pay(p))return}else{if(!S[f])return say('Продавать нечего.');S.m+=p}S[f]+=d;say('');draw()}
+P.bull[2]=()=>'<p>Капитал с учётом долга: $'+worth()+'</p>'+Object.keys(T).map(k=>{const h=S.x[k],mx=Math.max(...h);return win(T[k][0]+' $'+last(k),'<div class="bars">'+h.map((v,i)=>'<b title="$'+v+'" style="height:'+Math.round(v/mx*100)+'%;background:'+(v>=(h[i-1]??v)?'#2c6':'#e44')+'"></b>').join('')+'</div>У вас: '+S[T[k][1]]+' '+btn('BUY','deal(\''+k+'\',1)')+' '+btn('SELL','deal(\''+k+'\',-1)'))}).join('')+'<p><small>Рынок слушает суд, эфир, больницу и выборы.</small></p>';
+const tr0=trial;trial=()=>{const who=$('d1').value,m=S.m;tr0();if(m>=50&&who=='BurgerBaron'){G.sued=1;shock('b',S.m>m-50?-35:-12,'Иск в Sue4You','sue')}};
+const nw=P.news[2];P.news[2]=()=>nw().replace('<option>BurgerBaron</option>','<option>BurgerBaron</option><option>MediCorp</option><option>FreedomArms</option>');
+const pb=pub;pub=()=>{const w=$('n1').value,good=$('n2').value.startsWith('спас');pb();const k=Object.keys(T).find(k=>T[k][0]==w);if(k)shock(k,good?30:-20,'Ваш эфир','news')};
+/* поспать: случайные события */
+sleep=()=>{S.t=(S.t+1)%24;G.debt=Math.ceil(G.debt*1.1);G.used={};
+for(const k in T){const h=S.x[k];h.push(Math.max(5,Math.round(last(k)+(T[k][2]-last(k))*.15+(R()-.5)*T[k][2]*.3)));if(h.length>12)h.shift()}
+let t='Вы поспали. Ничего не украли. Странно.';const e=R();
+if(e<.2){const f=Math.min(S.m,5+rnd(21));S.m-=f;t='🏦 TrustUs снял комиссию за сон: $'+f}
+else if(e<.45){const k=pick(Object.keys(T)),p=R()<.5?-25:25;move(k,p);t=(p>0?'📈 Инвесторы поверили в ':'📉 Инвесторы разлюбили ')+T[k][0]+' ('+p+'%)'}
+else if(e<.65&&S.st){heat(-1);t='🕶 Агент Миллер потерял вашу папку. Розыск −★'}
+draw();say(t);if(G.debt>1500){heat(2);say('Коллекторы дышат в трубку.')}};
+/* выборы */
+const vp=P.vote[2];
+/* Саранча, этап 2 */
+const l1=P.locust[2];P.locust[2]=()=>!S.win?l1():S.loc2?'<p>&gt; урожай собран. Саранча считает вас своим._</p>':'<p>&gt; первая дверь открыта. Награда: $1776_</p><p>Второй ключ из двух слов. Первое лежит там, где отдыхают наконец: читай, как банк, по первым буквам. Второе горит ночью: от самой яркой к самой тусклой. Говорить в тот час, сколько лет они спят.</p><input id="k2" placeholder="Два слова">'+btn('Сказать','solve2()');
+function solve2(){if($('k2').value.toLowerCase().replace(/ё/g,'е').replace(/[^а-я]/g,'')!='жатваидет')return say('Ключ не подходит. Ищите на Eternal Rest и в StarWatch.');if(S.t!=17)return say('Слова верные. Час не тот.');S.loc2=1;draw()}
+const rs=P.rest[2];P.rest[2]=()=>rs()+(S.win?'<div class="tomb"><b>Ф. Ермер</b><br>Жил тихо.<br>Ага, слишком.<br>Так и не вернул кредит.<br>Все думали, простят.<br>А вот и нет.</div>':'');
+/* новые сайты */
+Object.assign(C,{doc:['🩺','Зачем врач, если есть ложка','Домашняя хирургия по видео без звука.','Инструмент дня: степлер. Инструмент вчерашнего дня изъят.'],
+sky:['🔭','Они тоже смотрят','Прямой эфир неба. Некоторые огни не согласованы.','НЛО замечено над парковкой BurgerBaron!!!'],
+os:['💾','Ваш компьютер почти ваш','Операционная система, свободная от обновлений с 1998 года.','Установлено 14 панелей поиска. Спасибо за доверие!']});
+C.find[2]='Поиск по всему интернету, то есть по двадцати сайтам.';
+/* DocDIY */
+const ills=[['Заноза в самолюбии',['🥄','🧻','🍺']],['Застрявший пульт',['🪠','🧈','🩹']],['Перелом понедельника',['🔨','📎','🧻']]],tools=['🥄','🪠','🔨','🧻','🧈','📎','🩹','🍺'];
+const hint={'🥄':'ковырнуть','🪠':'вытянуть','🔨':'вправить','🧻':'замотать','🧈':'смазать','📎':'скрепить','🩹':'заклеить','🍺':'обезболить соседа'};
+let pt=0,step=0,hp=3,dm='';
+function cut(i){const q=ills[pt%3][1];if(tools[i]==q[step]){step++;dm='Пациент: «Уже лучше!»'}else{hp--;dm=pick(['Пациент: «Это не туда!»','Пациент гуглит адвоката.','Кот отвернулся.'])}
+if(step==3){G.surg=1;if(!G.used.doc){S.m+=30;dm='Выжил! Благодарность: $30';shock('m',-10,'Народ лечится сам','doc');G.used.doc=1}else dm='Выжил! Платить в этот час нечем.';pt++;step=0;hp=3}else if(!hp){dm='Пациент уехал на такси. Дешевле скорой.';pt++;step=0;hp=3}draw()}
+const DOC=()=>{const q=ills[pt%3];return win('Диагноз: '+q[0],'По порядку: <b>'+q[1].map((t,i)=>(i<step?'✅ ':'')+hint[t]).join(' → ')+'</b><br>Терпение: '+'❤️'.repeat(hp))+'<div class="wound"><span>🩸</span><span style="font-size:50px">'+['😬','🤕','😵'][pt%3]+'</span><span>🩸</span></div><p>'+dm+'</p><div class="icons">'+tools.map((t,i)=>'<button onclick="cut('+i+')" style="background:#055"><i>'+t+'</i></button>').join('')+'</div>'};
+/* StarWatch */
+let seq=0,ux=60,uy=20,sm='Ткните в звезду или в то, что звездой не является.';
+const key=[[20,55,42,'И'],[68,62,33,'Д'],[38,18,25,'Ё'],[80,30,17,'Т']];
+function star(i){if(!S.win)sm=pick(['Звезда как звезда. Платная.','Это спутник Агента Миллера.','Созвездие Большого Долга.','Зерно спрашивайте у банка и агронома.']);else if(i==seq){seq++;sm='Небо пишет: '+'ИДЁТ'.slice(0,seq)}else{seq=0;sm='Небо погасло. Начинайте с самой яркой.'}draw()}
+function ufo(){G.ufo=1;ux=5+rnd(80);uy=5+rnd(75);sm=pick(['НЛО: «Мы не заберём вас без страховки».','НЛО моргнуло и улетело в другой угол.','НЛО ищет ваш пикап.']);draw()}
+const SKY=()=>'<div class="sky">'+[...Array(30)].map((_,i)=>'<span style="position:absolute;left:'+(i*37+5)%97+'%;top:'+(i*53+9)%93+'%;color:#99a">·</span>').join('')+key.map((k,i)=>'<button aria-label="звезда" onclick="star('+i+')" style="left:'+k[0]+'%;top:'+k[1]+'%;font-size:'+k[2]+'px;color:'+(i<seq?'#ff0':'#fff')+'">★</button>').join('')+'<button aria-label="НЛО" onclick="ufo()" style="left:'+ux+'%;top:'+uy+'%;font-size:28px">🛸</button></div><p>'+sm+'</p>';
+/* FreeOS 98 */
+let log=['FreeOS 98. Введите help'],app='';
+const apps=[['🖥️','Мой ПК','640 КБ свободы. Хватит всем.'],['🗑️','Корзина','Тут лежит ваша приватность.'],['📝','Блокнот','secret.txt: «Фермер с кладбища не спит. Небо тоже».']];
+function openApp(i){app=i;draw()}
+function cmd(){const v=$('cm2').value.trim().toLowerCase();if(!v)return;let o='Неизвестная команда. Это тоже записано.';
+if(v=='help')o='help, dir, scan, hack bank, cls';else if(v=='dir')o='SECRET.TXT  PICKUP.EXE  VIRUS_NE_VIRUS.BAT';else if(v=='scan')o='Найдено: 1 фургон «Цветы», 0 цветов.';
+else if(v=='cls'){log=[];return draw()}else if(v=='hack bank'){if(G.used.hack)o='Банк ещё чинит дверь. Ждите час.';else{G.used.hack=G.hack=1;S.m+=60;o='ДОСТУП ПОЛУЧЕН. +$60, розыск +★';heat(1)}}
+log.push('> '+esc(v),o);log=log.slice(-6);draw();if($('cm2'))$('cm2').focus()}
+const OS=()=>win('Рабочий стол','<div class="icons">'+apps.map((a,i)=>'<button onclick="openApp('+i+')" style="background:#008080"><i>'+a[0]+'</i>'+a[1]+'</button>').join('')+'</div>')+(app!==''?win(apps[app][1]+' '+btn('✖',"openApp('')"),apps[app][2]):'')+win('Терминал','<div class="scr">'+log.join('<br>')+'</div><input id="cm2" aria-label="команда" placeholder="help" onkeydown="if(event.key==\'Enter\')cmd()">'+btn('Enter','cmd()'))+'<button class="ban" onclick="say(\'Вы выиграли вирус! Он уже внутри.\')">💿 СКАЧАЙ БОЛЬШЕ ОЗУ!!!</button><button class="ban b2" onclick="go(\'lol\')">🍭 СМЕШИНКИ.EXE БЕЗ ПОНЯТЫХ*</button>';
+Object.assign(P,{doc:['DocDIY','#8a2c2c',DOC,'хирургия лечение дома'],sky:['StarWatch','#1b1f5e',SKY,'звёзды небо нло'],os:['FreeOS 98','#008080',OS,'компьютер взлом windows']});
+/* v5: почта, квесты, розыск, кампания, ловушка */
+G.mail=G.mail||[0,3];G.rate=G.rate??20;G.vq=G.vq??0;G.cart=G.cart||0;
+const hot=()=>S.st>=3;
+/* почта: текст, кнопка, действие */
+const M=[['🎁 <b>Вы выиграли миллион купонов!</b> Купоны на скидку на купоны.','Забрать',()=>'Теперь у вас 0 полезных купонов.'],
+['⚖️ <b>Повестка.</b> На вас подала в суд микроволновка.','Отступные $50',()=>pay(50)&&'Микроволновка отозвала иск.',()=>{heat(1);return 'Неявка. Розыск +★'}],
+['🏦 <b>TrustUs, отдел взысканий:</b> мы у вашей двери. И у окна.','Откупиться $30',()=>pay(30)&&'Они отошли от окна.',()=>{G.debt+=100;return 'Долг вырос на $100.'}],
+['🤴 <b>Принц из Огайо:</b> пришлите $100, верну $500. Я настоящий, у меня корона из фольги.','Отправить $100',()=>{if(!pay(100))return 0;if(R()<.15){S.m+=500;return 'Невероятно: принц вернул $500!'}return 'Принц благодарит и больше не пишет.'}]];
+function mail(i,ok){const m=M[G.mail[i]],r=ok?m[2]():m[3]?m[3]():'Удалено. Копия осталась у Агента Миллера.';if(r===0||r===false)return;G.mail.splice(i,1);up(r)}
+/* квесты */
+function vitya(){if(!G.car||G.car.i!=G.vq)return say('Витя: «Это не та тачка».');S.m+=cars[G.vq][1];G.car=null;G.vq=(G.vq+1)%4;up('Витя заплатил полную цену, номера ему не важны.')}
+function dave(){if(!pay(120))return;G.dave=1;G.rate=Math.min(90,G.rate+10);up('Дейв здоров и агитирует за вас. Рейтинг +10')}
+function karen(){if(!G.kom)return say('Карен: «Где компромат? Поищите в Findit слово сосед».');G.karen=G.dirt=1;S.m+=150;up('Карен в восторге: $150. Копию оставили для выборов.')}
+const f5=find;find=()=>{const s=$('q').value.toLowerCase().includes('сосед');f5();if(s){G.kom=1;save();say('🗂 Компромат: сосед поливает газон ПОСЛЕ 18:00.')}};
+const MAIL=()=>(G.mail.length?G.mail.map((id,i)=>'<div class="item">'+M[id][0]+'<br>'+btn(M[id][1],'mail('+i+',1)')+' '+btn('Удалить','mail('+i+',0)')+'</div>').join(''):'<p>Писем нет. Поспите, спам придёт.</p>')
++win('Дядя Витя','Нужен: '+cars[G.vq][0]+'. Плачу $'+cars[G.vq][1]+'<br>'+btn('Отдать тачку','vitya()')+btn('В гараж',"go('car')"))
++win('Дейв из Огайо',G.dave?'«Спасибо, аппендикс передаёт привет».':'«Нужно $120 на лечение, страховка смеётся».<br>'+btn('Помочь $120','dave()'))
++win('Карен',G.karen?'«Сосед оштрафован. Вы следующий».':'«Найдите компромат на соседа».<br>'+btn('Сдать компромат','karen()'));
+/* розыск с последствиями */
+const lo=loan;loan=()=>hot()?say('🔒 Счёт заморожен: розыск ★★★.'):lo();
+const re=repay;repay=()=>hot()?say('🔒 Даже долг вернуть нельзя.'):re();
+const bk=P.bank[2];P.bank[2]=()=>(hot()?win('🔒 СЧЁТ ЗАМОРОЖЕН','Банк сотрудничает со следствием. Бесплатно впервые.'):'')+bk();
+const fd=P.find[2];P.find[2]=()=>fd()+(hot()?win('📁 Ваше досье (открыто всем)','Розыск: '+'★'.repeat(S.st)+'<br>Деньги: $'+S.m+'<br>Особые приметы: читает это'):'');
+const ch=P.chirp[2];P.chirp[2]=()=>(hot()?'<div class="item">🕶️ <div><b>@agent_miller</b><br>Вижу вас, @you. Поправьте воротник.</div></div>':'')+(G.ep?'<div class="item">⚰️ <div><b>@eternal_rest</b><br>Новая эпитафия: «'+G.ep+'»</div></div>':'')+ch();
+/* пугало на кладбище */
+function crow(){G.tr=1;S.m+=200;up('Пугало указало пальцем на могилу. Под ней $200 и записка: «Банку не говорить».')}
+const rs5=P.rest[2];P.rest[2]=()=>rs5()+(S.inv.includes('пугало')&&!G.tr?btn('🧑‍🌾 Поставить пугало у могил','crow()'):'');
+/* избирательная кампания */
+const rm=runme;runme=()=>{const m=S.m;rm();if(m>=200)G.cand=1,draw()};
+function camp(k){if(G.used[k])return say('Этот ход в этот час уже сделан.');let d,t;
+if(k=='ad'){if(!pay(150))return;d=10;t='Ролик с орлом вышел'}
+else if(k=='dirt'){if(!G.dirt)return say('Нет компромата. Карен знает, где взять.');G.dirt=0;d=20;t='Газон соперника опозорен'}
+else{d=R()<.5?12:-10;t=d>0?'Вы перекричали соперника':'Вы забыли, как называется страна'}
+G.used[k]=1;G.rate=Math.max(5,Math.min(90,G.rate+d));up(t+'. Рейтинг '+(d>0?'+':'')+d)}
+function elect(){if(G.used.el)return say('Следующее голосование через час.');G.used.el=1;if(R()*100<G.rate){G.pres=1;shock('f',20,'Ваша победа на выборах','vote');up('🗳 Победа! Явка 112%. Первый указ: отменить вторник.')}else{G.rate=Math.max(5,G.rate-10);up('Поражение. Голоса потерялись ради стабильности.')}}
+P.vote[2]=()=>vp()+(G.cand?win('Ваша кампания'+(G.pres?' (вы уже президент)':''),'Рейтинг '+G.rate+'%<progress max="100" value="'+G.rate+'"></progress>'+btn('Реклама $150',"camp('ad')")+btn('Компромат',"camp('dirt')")+btn('Дебаты',"camp('deb')")+btn('Провести выборы','elect()')):'<p>Выдвиньтесь, чтобы начать кампанию.</p>');
+/* ловушка: все товары выдуманы */
+const goods=['🍡 Хихикающий зефир','✨ Пыльца офисного счастья','🥤 Газировка «Всем всё прощаю»'];
+function add(){G.cart++;up('В корзине: '+G.cart+'. Продавец подозрительно рад.')}
+function order(){if(!G.cart)return say('Корзина пуста. Агент расстроен.');G.cart=0;G.trap=1;bust()}
+const LOL=()=>'<p><b>СОВЕРШЕННО СЕКРЕТНАЯ ЛАВКА.</b> Полиции тут нет, честное полицейское.</p>'+goods.map(g=>'<div class="item">'+g+'<br>'+btn('В корзину','add()')+'</div>').join('')+'<p><small>Продавец: ne_miller_1. Для доставки нужны ФИО, адрес и удобное время задержания.</small></p><p>Корзина: '+G.cart+'</p>'+btn('Оформить заказ','order()');
+Object.assign(C,{mail:['📬','У вас 1 новая проблема','Спам, повестки и люди, которым что-то нужно.','Перешлите это письмо 10 друзьям или останетесь с одним.'],
+lol:['🍭','Радость без рецепта и без свидетелей','Запрещённый сайт. Очень запрещённый. Заходите.','АКЦИЯ: второй протокол в подарок']});
+Object.assign(P,{mail:['YeeMail','#8a5a00',MAIL,'почта письма квесты'],lol:['Хи-Хи Лавка','#7b2cbf',LOL,'веселящие вещества запрещённое']});
+const s5=sleep;sleep=()=>{s5();if(G.mail.length<6&&R()<.6){G.mail.push(rnd(M.length));draw()}};
+/* v6: каталог блоками, вкладки Findit, анкеты, полиция */
+const inside=['mail','cops'];
+const tiles=()=>Object.keys(P).filter(k=>k!='home'&&!inside.includes(k)).map(k=>'<button class="tile" onclick="go(\''+k+'\')"><i style="background:'+P[k][1]+'">'+C[k][0]+'</i><span><b>'+P[k][0]+'</b><small>'+C[k][1]+'. '+C[k][2]+'</small></span></button>').join('');
+const tabs=()=>'<div class="tabs">'+[['home','🔎 Поиск'],['news','📺 Новости'],['mail','📬 Почта ('+G.mail.length+')'],['cops','🚓 Полиция']].map(t=>'<button '+(cur==t[0]?'style="border-style:inset" ':'')+'onclick="go(\''+t[0]+'\')">'+t[1]+'</button>').join('')+'</div>';
+/* анкеты: имя, возраст, о себе */
+const list=(e,s)=>s.split('|').map(x=>[e,...x.split(';')]);
+const W=list('👩','Тиффани;29;Ищу мужчину со страховкой. Стоматология обязательна.|Бекки;24;Моя собака должна вас одобрить. Она никого не одобряла.|Дебра;52;Продаю свечи. Это не пирамида, это треугольник.|Эшли;31;Веган по вторникам.|Мэдисон;22;Снимаю, как ем. Вы будете держать телефон.|Карла;38;Дальнобойщица. Свидание на 14-м съезде.|Шерил;45;Трижды выигрывала суд у тостера.|Кортни;27;Люблю долгие прогулки по складу.|Бренда;60;Внуков 11, терпения 0.|Саванна;26;Охочусь. Пока только на скидки.|Линдси;33;Медсестра. Ваш чих платный.|Джолин;41;Бывших пять, ружей шесть.|Хизер;36;Верю в астрологию и ипотеку.|Пейдж;23;Ищу спонсора моего сбора на брови.|Дарлин;57;Пирог испеку, пароль спрошу.|Триша;30;Адвокат. Свайп вправо считается офертой.|Мисти;34;Вожу эвакуатор. Заберу ваше сердце и машину.|Рэйчел;28;Прячусь от подписки на спортзал.|Конни;49;Королева парковки торгового центра.|Зои;25;Отвечаю раз в квартал.');
+const Mn=list('👨','Брэд;34;Криптоинвестор. Живу у мамы стратегически.|Клетус;47;Агроном. Мои любимые числа: 14 16 13 25 10 20. Буквы тоже люблю, все 33.|Гэри;61;Вдовец. Четырежды. Не люблю вопросы.|Чад;29;Жму лёжа свои долги.|Дуэйн;44;Есть лодка. Воды нет.|Трэвис;32;Строю бункер на двоих, копаете вы.|Билли Боб;38;Зубов мало, чувств много.|Кайл;21;Пью энергетики и пробиваю стены.|Рэнди;55;Изобрёл вечный гриль.|Хантер;27;Подкастер. Послушаете все 400 выпусков.|Уэйн;50;Коллекционирую газонокосилки.|Тайлер;26;Диджей на собраниях жильцов.|Бубба;42;Обнимаю как сейф.|Нейтан;35;Бухгалтер. Страсть строго по квитанции.|Эрл;72;Интернет мне настроил внук.|Джейк;30;Пикап настоящий, кредит тоже.|Стив;39;Обычный Стив. Подозрительно обычный.|Колтон;24;Родео по выходным, скорая по понедельникам.|Фрэнк;58;Шериф в отставке, сам не заметил.|Дастин;33;Ищу жену и код от вайфая.');
+const X=list('❓','Три енота в плаще;3;Мы один взрослый мужчина.|Банкомат №7;12;Хочу отношений без комиссии. Шутка.|Туман;800;Иногда меня не видно.|Микроволновка;5;Уже подала на вас в суд.|Голубь-Андрей;2;Совершенно настоящий. Заряжаюсь на проводах.');
+const prof=[];for(let i=0;i<20;i++){prof.push(W[i],Mn[i]);if(i%4==3)prof.push(X[(i-3)/4])}
+swipe=like=>{const p=prof[S.d%prof.length];S.d++;draw();if(like)say(p[1]=='Гэри'?'Мэтч! Гэри уже спрашивает про ваше завещание.':R()<.5?'Мэтч! '+p[1]+': «Скинь $8 на такси».':p[1]+' вас не заметил(а). Зато заметил банк.')};
+P.flame[2]=()=>{const n=S.d%prof.length,p=prof[n];return '<p>Тащите анкету пальцем. '+(n+1)+'/'+prof.length+'</p><div class="prof" style="touch-action:pan-y" onpointerdown="x0=event.clientX" onpointerup="const d=event.clientX-x0;if(Math.abs(d)>50)swipe(d>0)"><i>'+p[0]+'</i><b>'+p[1]+', '+p[2]+'</b><br>'+p[3]+'</div>'+btn('✖ Мимо','swipe(0)')+' '+btn('❤ Нравится','swipe(1)')};
+/* полиция */
+const art=[['О нас','Департамент Подозрительной Активности основан, когда кто-то слишком тихо ел сэндвич. Дело сэндвича не закрыто.'],
+['Наши успехи','Раскрываемость 140%: часть преступлений мы раскрыли заранее, часть придумали сами, чтобы не простаивать.'],
+['Техника','У нас 3 вертолёта, 40 фургонов «Цветы» и одна рабочая ручка. Ручку выдают по записи.'],
+['Ваши права','Вы имеете право хранить молчание. Молчание будет расценено как очень подозрительное.'],
+['Вакансии','Требуется агент под прикрытием. Опыт ношения накладных усов от 3 лет.']];
+const crooks=[['🧔','Боб «Скрепка»','Украл 4000 скрепок и собрал из них вторую машину.'],['👵','Бабуля Мэй','Вязала без лицензии в общественном месте.'],['🤡','Клоун Родни','Превысил количество клоунов в одном седане.'],['🧑‍🌾','Фермер Джед','Вырастил кабачок, не согласованный с ассоциацией жильцов.'],['🦝','Енот Винсент','Ограбил мусорный бак 212 раз.'],['👨‍🍳','Шеф Луиджи','Положил в бургер настоящую говядину.'],['🧛','Мистер Ночь','Работал банкиром без солнцезащитного крема.'],['👩‍💻','Хакерша Пэт','Отключила рекламу. Объявлена в федеральный розыск.'],['🧙','Старик Отис','Предсказал погоду точнее телевизора.'],['🏃','Спринтер Лу','Убежал от медицинского счёта.'],['🐐','Коза Дженнифер','Съела улику, повестку и усы агента.']];
+let ap=0,cr=0;
+function flip(a,d){if(a)ap=(ap+d+art.length)%art.length;else cr+=d;draw()}
+const COPS=()=>{const l=hot()?[['🫵','Вы','Читали это с подозрительным лицом.'],...crooks]:crooks,n=(cr%l.length+l.length)%l.length,c=l[n];return tabs()+win(art[ap][0]+' ('+(ap+1)+'/'+art.length+')','<p>'+art[ap][1]+'</p>'+btn('← Назад','flip(1,-1)')+' '+btn('Дальше →','flip(1,1)'))+'<h2>Их разыскивают</h2><div class="prof" style="touch-action:pan-y" onpointerdown="x0=event.clientX" onpointerup="const d=event.clientX-x0;if(Math.abs(d)>50)flip(0,d<0?1:-1)"><i>'+c[0]+'</i><b>'+c[1]+'</b><br>'+c[2]+'</div>'+btn('← Предыдущий','flip(0,-1)')+' '+btn('Следующий →','flip(0,1)')};
+C.cops=['🚓','Мы уже знаем','Официальный сайт полиции. Ваш визит записан.','Видите что-то подозрительное? Это мы.'];
+C.find[1]='Найдём всё. Внутри почта и полиция';C.find[2]='Поиск по всему интернету, то есть по двадцати одному сайту.';
+P.cops=['Полиция','#1d3557',COPS,'полиция преступники розыск'];
+for(const k of ['find','mail']){const f=P[k][2];P[k][2]=()=>tabs()+f()}
+const d6=draw;draw=()=>{d6();if(inside.includes(cur))$('url').textContent='🌐 http://www.findit.com/'+cur};
+/* v7: главная это поисковик, каталог с рубриками и рекламой */
+inside.push('news','find');
+const tile=(k,x)=>'<button class="tile '+(x||'')+'" style="border-left:8px solid '+P[k][1]+'" onclick="go(\''+k+'\')"><i style="background:'+P[k][1]+'">'+C[k][0]+'</i><span><b>'+P[k][0]+'</b>'+(tags[k]?' <em>'+tags[k]+'</em>':'')+'<small>'+C[k][1]+'. '+C[k][2]+'</small></span></button>';
+const tags={flame:'🔥 45 анкет',lol:'⛔ запрещено',locust:'👁 ???',doc:'не пробуйте дома',bull:'$$$',os:'💾 ретро'};
+const cats=[['🎉 Убить время',['chirp','flame','sky','os']],['💸 Расстаться с деньгами',['bank','bull','shop','beg']],['🦅 Проявить свободу',['car','arms','vote','lol']],['🚑 Если что-то пошло не так',['med','doc','sue','rest']],['🕳 Не открывать',['locust']]];
+const ads=[['🐒 УДАРЬ ОБЕЗЬЯНУ: $5!!!','monkey()'],['🍔 BurgerBaron: теперь до 4% говядины!','go(\'bull\')'],['💔 Одинокие агрономы в 2 км от вас!','go(\'flame\')'],['💰 Кредит за 3 секунды. Долг навсегда.','go(\'bank\')'],['🛸 НЛО хочет с вами познакомиться','go(\'sky\')'],['🗳 Купи грамм демократии!','go(\'vote\')'],['💿 Ваш компьютер болен! Жми!','go(\'os\')']];
+const ad=n=>{const a=ads[(n+S.t)%ads.length];return '<button class="ban'+(n%2?' b2':'')+'" onclick="'+a[1]+'"><small>РЕКЛАМА</small> '+a[0]+'</button>'};
+function lucky(){go(pick(cats.flatMap(c=>c[1])))}
+P.home[2]=()=>{const all=cats.flatMap(c=>c[1]);let n=0;return tabs()+'<div class="logo">Findit!</div><input id="q" aria-label="поиск" placeholder="Как вылечить перелом дома" onkeydown="if(event.key==\'Enter\')find()">'+btn('Найти','find()')+' '+btn('Мне повезёт','bust()')+' '+btn('🎲 Куда-нибудь','lucky()')+'<div id="r"></div>'
++(G.head?win('Молния',G.head):'')+'<div class="g">'+win('Погода',wx())+win('Гороскоп',['Не подписывайте ничего.','Вас ждёт дорога в суд.','Звёзды требуют $8.'][S.t%3])+'</div>'
++win('⭐ Сайт часа',tile(all[(S.t*5)%all.length],'top'))
++cats.map(c=>'<h3>'+c[0]+'</h3>'+c[1].map(k=>tile(k)+(++n%3==0?ad(n/3):'')).join('')).join('')
++win('⚠ Срочное окно','Горячие бабушки вяжут в вашем районе! <button onclick="dodge(this)">✖</button>')};
+C.home[1]='Поисковик свободной сети';
+const nw7=P.news[2];P.news[2]=()=>tabs()+nw7();
+/* v8: подстраницы, новые сайты, тюрьма, погоня, чат, вирус, звания */
+G.feed=G.feed||[];const ev=t=>{G.feed.unshift(t);G.feed.length=Math.min(G.feed.length,4);save()};
+const liveFeed=()=>G.feed.length?win('Живая лента о вас',G.feed.join('<br>')):'';
+const has=n=>S.inv.includes(n),drop=n=>S.inv.splice(S.inv.indexOf(n),1);
+/* погоня и тюрьма */
+let run=0,side=0,ct;
+function chase(){side=rnd(2);$('cop').innerHTML='<h2>🚓 ПОГОНЯ '+(run+1)+'/3</h2><p>Фургон «Цветы» перекрыл <b>'+['ЛЕВУЮ','ПРАВУЮ'][side]+'</b> полосу!</p>'+btn('⬅ Влево','turn(0)')+' '+btn('Вправо ➡','turn(1)');clearTimeout(ct);ct=setTimeout(()=>turn(side),3000)}
+function turn(d){clearTimeout(ct);if(d==side){run=-1;$('cop').style.display='none';S.jail=1;G.term=5;G.dig=0;ev('🚓 Вас арестовали');go('jail')}else if(++run<3)chase();else{run=-1;$('cop').style.display='none';S.st=3;ev('🛻 Вы ушли от погони');up('Оторвались! Розыск ★★★')}}
+let chasing=()=>run>=0&&$('cop').style.display=='block';
+bust=()=>{if(S.jail)return go('jail');if(chasing())return;S.st=5;run=0;$('cop').style.display='block';chase()};
+const go8=go;go=k=>{if(S.jail)k='jail';pg[k]=0;go8(k)};
+const sl8=sleep;sleep=()=>{sl8();if(S.jail&&--G.term<=0){free(0);say('Срок вышел.')}if(G.home&&S.st){heat(-1);draw()}};
+function dig(){if(!has('ложка'))return say('Копать нечем. Загляните в тюремный ларёк.');if(++G.dig>=5){drop('ложка');free(0);S.st=3;ev('🕳 Побег через подкоп');up('Вы на свободе! Почти.')}else up('Подкоп: '+G.dig+'/5')}
+const JAIL=()=>(S.jail?'<p>⛓ Осталось часов: <b>'+G.term+'</b></p>'+btn('Взятка $200','free(200)')+' '+btn('Адвокат $100','lawyer()')+'<p id="cm"></p>':'<p>Вы здесь с экскурсией. Пока.</p>')+'<div class="bars2">▌▌▌▌▌▌▌▌▌▌</div>'+win('Подкоп',(G.dig||0)+'/5 '+(S.jail?btn('Копать','dig()'):''));
+/* новые сайты */
+let reel='🍒🍋💀';
+function spin(){if(!pay(20))return;const a=['🍒','🍋','💀'],r=[pick(a),pick(a),pick(a)];reel=r.join('');const w=r[0]==r[1]&&r[1]==r[2];if(w){S.m+=150;ev('🎰 Джекпот в казино')}up(w?'ДЖЕКПОТ $150!':'Опоссум забрал $20.')}
+const CAS=()=>'<div class="big">'+reel+'</div>'+btn('Крутить $20','spin()');
+const jobs=['🐕 Выгулять чужой гнев','📦 Переложить коробки','🧀 Дегустировать пластиковый сыр'];
+function work(i){if(G.used.job)return say('Смена окончена. Поспите.');G.used.job=1;const p=15+i*10;S.m+=p;up('Зарплата: $'+p)}
+const JOB=()=>jobs.map((j,i)=>'<div class="item">'+j+' — $'+(15+i*10)+' '+btn('Взять','work('+i+')')+'</div>').join('');
+function house(){if(!pay(900))return;G.home=1;ev('🏚 Вы купили бункер');up('Бункер ваш. Во сне розыск падает.')}
+const REAL=()=>win('Бункер, 6 м², вид на стену',G.home?'Это ваш дом.':btn('Купить $900','house()'));
+const jobSite=(k,n,col,f,i,s)=>{P[k]=[n,col,f,n];C[k]=[i,s,'Теперь и в свободной сети.','Спешите, пока не закрыли!']};
+jobSite('jail','Уютная Камера','#555',JAIL,'⛓','Три звезды за гостеприимство');
+jobSite('casino','Lucky Opossum','#7a0030',CAS,'🎰','Дом всегда выигрывает');
+jobSite('job','Подработка NOW','#146356',JOB,'🧰','Деньги за странное');
+jobSite('realty','БункерРиелт','#5b4a32',REAL,'🏚','Жильё без окон и вопросов');
+cats.push(['🆕 Новое в сети',['jail','casino','job','realty']]);
+/* чат после мэтча */
+let chat=null;
+const sw8=swipe;swipe=l=>{const p=prof[S.d%prof.length];S.d++;if(l&&R()<.6)chat={p,a:R()<.3,n:0,t:'Привет 😉'};draw();if(l&&!chat)say(p[1]+' вас не заметил(а).')};
+function reply(i){chat.n++;if(chat.a&&i==2){heat(1);ev('🕶 Вы излили душу агенту');chat=null;return up('Это был агент! Розыск +★')}chat.t=['«Мило. Ещё что-нибудь?»','«Я подумаю. Долго.»','«Налоги? Как откровенно…»'][i];if(chat.n>=3){chat=null;return up('Свидание назначено. Вас не позвали.')}draw()}
+const fl8=P.flame[2];P.flame[2]=()=>chat?'<h2>'+chat.p[0]+' '+chat.p[1]+'</h2><p class="bub">'+chat.t+'</p>'+['Привет, красота','Пойдём за бургером','Я не плачу налоги'].map((x,i)=>btn(x,'reply('+i+')')).join(' '):fl8();
+/* предметы */
+function wear(){drop('усы');heat(-2);up('Вас не узнаёт даже мама.')}
+const extra=()=>btn('Ложка $15',"buy('ложка',15)")+btn('Накладные усы $60',"buy('усы',60)")+btn('Шляпа из фольги $80',"buy('шляпа',80)")+(has('усы')?btn('🥸 Надеть усы','wear()'):'')+(G.cand?btn('Мигалка деятеля $300',"buy('мигалка',300)"):'<p>Мигалку продают только кандидатам в президенты.</p>');
+/* подстраницы */
+const SUB={chirp:'Тренды;#ГдеМойПикап, #АгентМиллерОтпишись|Правила;Мнение разрешено одно. Выдаётся при входе.',
+flame:'Истории любви;Они встретились. Он оказался агентом. Свадьба под протокол.|Советы;Фото с рыбой повышает шансы. Рыба может быть чужой.',
+car:'Отзывы;«Машина ездит. Иногда за мной». Боб|Гарантия;Действует до ворот гаража.',
+locust:'Бюллетень;Зерно дорожает. Насекомые спокойны.|Музей;Экспонат №1: пустой колос.',
+find:'О нас;Мы не следим. Мы присматриваем.|Реклама;Ваше объявление увидят трое и один агент.',
+news:'Спорт;Чемпионат по бегу от счетов отменён: все убежали.|Наука;Учёные: диван притягивает людей.',
+bank:'Тарифы;Вход бесплатно. Выход $35.|Вакансии;Нужен человек без жалости.',
+bull:'Аналитика;График идёт вверх, если перевернуть телефон.|Курсы;Стань волком за 8 минут и $800.',
+sue:'Наши победы;Отсудили у ветра шляпу.|Прайс;Консультация $1 в секунду, включая «здравствуйте».',
+med:'Страховка;Покрывает всё, кроме случившегося.|Аптека;Пластырь премиум по подписке.',
+shop:'Отдел хитрых вещей;|Возвраты;Мы принимаем жалобы и не возвращаем.',
+arms:'Безопасность;Не стреляйте в новости.|Клуб;Барбекю по субботам, мнения по расписанию.',
+vote:'Программа;Каждому по пикапу. Пикапы потом.|Штаб;Нужны волонтёры с громким голосом.',
+beg:'Успехи;Собрали на яхту для нуждающегося в яхте.|FAQ;Куда идут деньги? Они уходят.',
+rest:'Гробы премиум;С подстаканником.|Гостевая;«Тихо, рекомендую». Аноним',
+doc:'Видеоуроки;Урок 1: не повторяйте урок 2.|Форум;«Приклеил палец к пульту, ПОМОГИТЕ».',
+sky:'Гороскоп неба;Марс в кредите.|Очевидцы;«Они забрали корову и вернули с пробегом».',
+os:'Обновления;Следующее в 2098 году.|Поддержка;Выключите и не включайте.',
+mail:'Спам;Увеличьте свой пикап!|Настройки;Галочка «не читает Миллер» неактивна.',
+lol:'Отзывы;«Курьер был в форме. Очень вежливый».|Доставка;Бесплатно, в отделение.',
+cops:'Правила;Запрещено писать в ленте слова «налог», «ФБР», «правительство» и «президент». За каждый такой пост выдаётся одна звезда ★. Звёзды не возвращаются, пока вы не выспитесь.|Явка с повинной;Заполните заранее, сэкономьте время.',
+jail:'Сокамерники;«Я тут за скрепки». Боб. «Копай левее». Бабуля Мэй.|Ларёк;Ложка $15.',
+casino:'Правила;Опоссум всегда прав.|VIP;Для проигравших всё.',
+job:'Резюме;Опыт работы приветствуется и наказывается.|Отзывы;«Платят. Удивлён».',
+realty:'Аренда;Коробка у дороги, $5 в час.|Ипотека;На 300 лет, дети доплатят.'};
+/* v9: одиннадцать новых сайтов */
+const nk=[];
+const site=(k,n,col,i,s,f,pages)=>{jobSite(k,n,col,f,i,s);SUB[k]=pages;nk.push(k)};
+const say9=(t)=>{G.x9=t;draw()},out=k=>G['o_'+k]?'<p class="bub">'+G['o_'+k]+'</p>':'';
+const show=(k,t)=>{G['o_'+k]=t;draw()};
+/* курс */
+const les=['Урок 1: поверь в себя. И переведи деньги.','Урок 2: встань в 4 утра и никому не говори зачем.','Урок 3: арендуй пикап для фото.','Урок 4: весь секрет в том, чтобы продать этот курс.'];
+function lesson(){const n=G.les||0;if(n<4){if(!pay(25*(n+1)))return;G.les=n+1;draw()}else{if(G.used.guru)return say('Лохи кончились. Ждите час.');G.used.guru=1;S.m+=80;ev('🎓 Вы продали курс');up('Вы теперь гуру! +$80')}}
+site('course','Успешный Успех','#b8860b','🚀','Миллион за 3 дня',()=>'<h2>КАК СТАТЬ БОГАТЫМ, ПРОДАВАЯ МЕЧТУ</h2>'+les.slice(0,G.les||0).map(x=>'<div class="item">'+x+'</div>').join('')+btn((G.les||0)<4?'Купить урок $'+25*((G.les||0)+1):'💸 ПРОДАТЬ КУРС ДРУГОМУ','lesson()'),'Отзывы;«Купил курс. Теперь продаю его маме».|Гуру;Живёт в машине, которую арендует для сторис.');
+/* препарат и медицина: всё выдумано */
+const fx=['зевота наоборот','желание спорить с тостером','знание всех слов, кроме нужного','левая нога требует отдельный паспорт','вы начинаете понимать голубей'];
+site('pill','Бодрин-3000','#d2691e','💊','Вымышленный препарат от понедельника',()=>'<h2>Бодрин-3000™</h2><p>Учёные, которых мы придумали, доказали: помогает в 11 случаях из 9. Действующее вещество: чистый маркетинг.</p>'+out('pill')+btn('Показать побочные эффекты',"show('pill','Побочный эффект: '+pick(fx))"),'Исследование;Группа плацебо получила повышение. Препарат обиделся.|Отзыв партии;Отозвана: таблетки начали требовать зарплату.');
+const dg=['Острая нехватка пикапа','Хронический понедельник','Воспаление мнения','Синдром открытой вкладки'];
+site('health','Доктор Интернет','#2e8b57','🧠','Статьи, после которых хуже',()=>'<p><small>Сатира. Настоящие симптомы показывают настоящему врачу.</small></p><div class="item"><b>10 признаков, что вы кабачок</b></div><div class="item"><b>Можно ли заразиться скукой через Wi-Fi?</b></div>'+out('health')+btn('Что со мной?',"show('health','Диагноз: '+pick(dg)+'. Жить будете, но дорого.')"),'Анатомия;У человека 206 костей и одна лишняя подписка.|Профилактика;Мойте руки после чтения комментариев.');
+/* ещё восемь */
+function friend(){if(!pay(15))return;show('friend',pick(['Друг пришёл и съел всё.','Друг сказал «норм» и взял ещё $0. Чудо.','Друг оказался тем же Агентом Миллером.']))}
+site('friend','RentABro','#4169e1','🤝','Друг напрокат',()=>'<p>Час дружбы: $15. Искренность оплачивается отдельно.</p>'+out('friend')+btn('Арендовать друга','friend()'),'Тарифы;Объятие $3. Помочь с переездом: не предлагаем.|Отзывы;«Лучший друг, чек прилагается».');
+function moon(){if(!pay(50))return;G.moon=(G.moon||0)+1;show('moon','Участков на Луне: '+G.moon+'. Сосед уже жалуется на ваш газон.')}
+site('moon','LunaLand','#333366','🌕','Земля не на Земле',()=>'<div class="big">🌕</div>'+out('moon')+btn('Купить участок $50','moon()'),'Карта;Ваш участок на тёмной стороне. Так дешевле.|Налоги;Лунный инспектор уже вылетел.');
+let pn=1;function rate(v){pn=1+rnd(999);show('pig','Вы поставили '+v+'. Голубь №'+pn+' это запомнил.')}
+site('pig','Оцени Голубя','#708090','🐦','Соцсеть, которую ждали',()=>'<div class="big">🐦</div><p>Голубь №'+pn+'</p>'+out('pig')+[2,5,'10/10'].map(v=>btn(v,"rate('"+v+"')")).join(' '),'Топ;Первое место: голубь в шляпе.|Скандал;Выяснилось, что лидер рейтинга — чайка.');
+site('pass','Кладбище паролей','#222','🔑','Проверь, не умер ли твой',()=>'<p>Введите любой ВЫДУМАННЫЙ пароль.</p><input id="pw" type="password" autocomplete="off">'+btn('Проверить',"show('pass','Его уже используют '+(3+rnd(9000))+' человек и один енот.')")+out('pass'),'Могилы;Здесь покоится qwerty. Никто не удивлён.|Советы;Не называйте пароль Миллеру. Он и так знает.');
+function press(){G.pr=(G.pr||0)+1;if(G.pr==20&&!G.pr20){G.pr20=1;S.m+=100;ev('🔴 Вы нажали кнопку 20 раз')}show('btn',G.pr<5?'Просили же.':G.pr<12?'Где-то в Огайо погас холодильник.':G.pr<20?'Президент просит вас прекратить.':'Вы победили кнопку. Приз выдан один раз: $100.')}
+site('btn','НеНажимай.ком','#b00020','🔴','Серьёзно, не надо',()=>'<button class="red" onclick="press()">НЕ НАЖИМАТЬ</button><p>Нажатий: '+(G.pr||0)+'</p>'+out('btn'),'Зачем;Никто не знает. Инвесторы вложили $4 млн.|Жертвы;Боб нажал и теперь он Роберт.');
+site('alias','НоваяЛичность','#556b2f','🥸','Начни жизнь с понедельника',()=>out('alias')+btn('Кем я буду?',"show('alias','Вы теперь '+pick(['Чак','Долорес','Барон'])+' '+pick(['Кабачковский','фон Пикап','Степлер'])+', '+pick(['укротитель тостеров','бывший мэр лифта','дегустатор гравия'])+'.')"),'Документы;Паспорт нарисуем фломастером, только для вечеринок.|Легенда;Выучите имя своей выдуманной кошки.');
+site('mirror','Мы Знаем Всё','#000','👁','Тут уже есть вы',()=>'<h2>Привет. Мы ждали.</h2><p>У вас ровно $'+S.m+'. Анкет пролистано: '+S.d+'. Последний пост: '+(S.p[0]?'«'+esc(S.p[0])+'»':'трусливо отсутствует')+'.<br>В карманах: '+(S.inv.map(esc).join(', ')||'только надежда')+'.</p>','Ваш сон;Вы поспите, когда нажмёте кнопку. Мы проверяли.|Как удалить;Кнопка удаления удалена.');
+site('air','Воздух Огайо','#5f9ea0','🫙','Свежий, в банке',()=>'<div class="big">🫙</div>'+out('air')+btn('Купить банку $8',"if(pay(8)){S.inv.push('банка воздуха');show('air','Открыли. Банка пуста. Всё честно.')}"),'Сорта;Утренний, дорожный и «возле BurgerBaron».|Подделки;Остерегайтесь воздуха из Айовы.');
+cats.push(['🤯 ЕМАА, и такое есть',nk]);
+/* v10: три концовки */
+G.l=G.l||0;G.c=G.c||0;G.ends=G.ends||{};
+const norm=v=>v.toLowerCase().replace(/ё/g,'е').replace(/[^а-я0-9]/g,'');
+/* Саранча: этапы 3-10 */
+const LS=[
+['Тот, кто стережёт поле, должен навестить Фермера.',()=>G.tr],
+['Амбар лечит, но не ест и не стреляет: ровно три пластыря на бирже.',()=>S.sm==3&&!S.sh&&!S.sf],
+['ТЁСР. Каждая буква убежала по алфавиту на шаг вперёд. Что это было?',v=>v=='серп',1],
+['Агроном снова считает. Назови сумму всех его любимых чисел.',v=>v=='98',1],
+['В старом компьютере посей в полночь. Команда: «семя» по-английски.',()=>G.seed],
+['Тайна должна прозвучать вслух: напиши в ленте две первые буквы урожая словами, те самые, что открыли первую дверь, с пробелом.',()=>S.p.some(p=>p.toLowerCase().includes('зерно молчит'))],
+['Гости с неба говорят только с тем, у кого ровно две звезды.',()=>G.ufo9],
+['Оба ключа подряд и год саранчи. Скажи в тот же час, что и первую тайну.',v=>v=='зерномолчитжатваидет1776'&&S.t==0,1]];
+LS[5][0]='Первая тайна должна прозвучать вслух: опубликуй её в ленте двумя словами.';
+function nx(){const s=LS[G.l],v=$('k3')?norm($('k3').value):'';if(!s[1](v))return say('Саранча не верит. Перечитайте наводку.');G.l++;up(G.l<8?'Этап пройден.':'Все 10 этапов пройдены. Проверьте почту.')}
+const lc9=P.locust[2];P.locust[2]=()=>!S.loc2?'<p>Этап '+(S.win?2:1)+' из 10</p>'+lc9():G.l>=8?'<p>&gt; 10/10. Вам пришло письмо._</p>':'<p>Этап '+(G.l+3)+' из 10</p><p class="bub">'+LS[G.l][0]+'</p>'+(LS[G.l][2]?'<input id="k3" placeholder="Ответ">':'')+btn('Проверить','nx()');
+const m9=P.mail[2];P.mail[2]=()=>(G.l>=8?win('📨 ФБР, агент Харрис','Вы прошли то, что не прошли наши лучшие люди. Приглашаем на службу. Доступ к fbi.gov открыт.<br>'+btn('Перейти',"go('fbi')")):'')+(G.c==7?win('🏎 SuperCars','«Апелляция? Смело. Пришлите адрес, мы вернём деньги лично».<br>'+btn('Отправить адрес','car9(7)')):'')+m9();
+site('fbi','FBI.gov','#0b1d3a','🦅','Вход по приглашению',()=>G.l>=8?'<h2>Добро пожаловать, агент.</h2>':'<h2>⛔ ДОСТУП ЗАПРЕЩЁН</h2><p>Пройдите все этапы Саранчи.</p>','Архив;Всё засекречено, включая эту фразу.|Кадры;Требуются внимательные.');
+/* SuperCars */
+function car9(n){if(G.c!=n)return;if(n==2&&!pay(50))return;if(n==4&&!has('усы'))return say('Охрана вас узнала. Нужны накладные усы.');if(n==6&&!pay(200))return;G.c++;up(['Дизлайк отправлен. SuperCars это заметила.','Скриншот угрозы сохранён.','Иск проигран: «Где доказательства?» Узнайте, кто они, через Findit.','','Вы вынесли из их гаража папку с документами.','Разоблачение в эфире! Теперь можно подать апелляцию.','Апелляция выиграна! Проверьте почту.','Адрес отправлен. Лучше поспите.'][n])}
+const cw=(k,n,h)=>{const f=P[k][2];P[k][2]=()=>(G.c==n?h():'')+f()};
+cw('chirp',0,()=>'<div class="item">🏎 <div><b>@SuperCars</b><br>Наши машины почти всегда тормозят!<br>'+btn('👎 Дизлайк','car9(0)')+'</div></div>');
+cw('chirp',1,()=>'<div class="item">🏎 <div><b>@SuperCars</b><br>@you Мы тебя найдём. С уважением, отдел заботы.<br>'+btn('📸 Скриншот','car9(1)')+'</div></div>');
+cw('sue',2,()=>win('Дело против SuperCars','Угроза у вас на скриншоте.<br>'+btn('Подать иск $50','car9(2)')));
+cw('car',4,()=>win('🏎 Склад SuperCars','Дядя Витя: «Их папки лежат у меня за стенкой. Но тебя знают в лицо».<br>'+btn('Пробраться','car9(4)')));
+cw('news',5,()=>win('Горячая линия','«Есть документы? Дадим в прайм-тайм».<br>'+btn('Отдать папку','car9(5)')));
+cw('sue',6,()=>win('Апелляция','Документы и эфир есть.<br>'+btn('Апелляция $200','car9(6)')));
+/* Офлайн */
+const need=()=>[['Раскрыть 15 тайн «не трогай»',Object.keys(G.sec||{}).length>=15],['Купить бункер',G.home],['Надеть на связь фольгу (шляпа в кармане)',has('шляпа')],['Никаких звёзд розыска',!S.st],['Никаких долгов',!G.debt],['Сейчас 00:00',S.t==0]];
+const mr=P.mirror[2];P.mirror[2]=()=>mr()+win('Хочешь уйти из сети?',need().map(x=>(x[1]?'✅ ':'⬜ ')+x[0]).join('<br>')+'<br>'+btn('Выдернуть шнур','unplug()'));
+function unplug(){if(!need().every(x=>x[1]))return say('Сеть вас пока не отпускает.');finish(3,'🔌 Офлайн','Вы выдернули шнур. За окном трава, и она без рекламы. Агент Миллер неделю смотрит в чёрный экран и скучает.')}
+const pg={};
+function sub(i){pg[cur]=i;say('');draw();scrollTo(0,0)}
+Object.keys(SUB).forEach((k,n)=>{const f=P[k][2],s=SUB[k].split('|').map(x=>x.split(';'));P[k][2]=()=>{const i=pg[k]||0,names=['Главная',...s.map(x=>x[0])];
+let body=i?'<h2>'+s[i-1][0]+'</h2><p>'+s[i-1][1]+'</p>':f();
+if(i==1&&(k=='shop'||k=='jail'))body+=k=='shop'?extra():btn('Купить ложку',"buy('ложка',15)");
+if(i==2&&k=='sky')body+=has('шляпа')?'<p>📡 Фольга ловит сигнал: «Мы тоже боимся Миллера».</p>':'<p>Дальше только в фольге.</p>';
+if(!i&&['news','chirp','cops'].includes(k))body=liveFeed()+body;
+return '<div class="v v'+n%4+'"><nav>'+names.map((t,j)=>'<button class="'+(j==i?'on':'')+'" onclick="sub('+j+')">'+t+'</button>').join('')+'</nav><section>'+body+'<a role="button" onclick="sub('+(i+1)%3+')">Дальше: '+names[(i+1)%3]+' »</a></section></div>'}});
+function panel(h){const e=$('end');e.innerHTML=h+'<br>'+btn('Продолжить',"$('end').style.display='none'");e.style.display='block'}
+/* пасхалки на старых сайтах */
+const SEC={chirp:['🐣','Все боты в ленте это один Боб с 40 телефонами.'],flame:['💘','Гэри и Агент Миллер живут вместе.'],car:['🔧','Дядя Витя сам ездит на автобусе.'],locust:['🌽','Саранча оформлена как ИП.'],find:['🕳','Findit ищет по одной тетрадке.'],news:['🎬','Диктор без штанов с 1998 года.'],bank:['🚪','В сейфе TrustUs лежит расписка: «был должен, вернусь».'],bull:['🎲','Биржей управляет хомяк в колесе.'],sue:['👨‍⚖️','Ваш адвокат: кот в галстуке. 14 побед.'],med:['🩻','Рентген нарисован карандашом.'],shop:['🦷','Зубов президента продано уже 340.'],arms:['🎆','Главный склад полон хлопушек.'],vote:['🤝','Оба кандидата: один человек в двух париках.'],beg:['🛥','У сайта сборов своя яхта «Нуждающийся».'],rest:['📞','Из третьей могилы раздают Wi-Fi.'],doc:['🥄','Главный хирург: восьмиклассник, то есть ложка.'],sky:['💡','НЛО висит на леске.'],os:['📼','Внутри FreeOS другая FreeOS. И так 9 раз.'],mail:['✉️','Принц из Огайо и правда принц. Упс.'],lol:['🍬','Зефир в лавке обычный. Полиция его сама ест.'],cops:['🧁','Агент Миллер печёт капкейки по ночам.'],jail:['🚪','Дверь камеры никогда не запиралась.'],casino:['🐭','Опоссум сам по уши в долгах.'],job:['📦','В коробках другие коробки. Это весь бизнес.'],realty:['🖼','Вид из бункера: фото другого бункера.']};
+function secret(){const s=SEC[cur];G.sec=G.sec||{};G.sec[cur]=1;save();panel('<div style="font-size:90px">'+s[0]+'</div><h2>ЕМАААА!</h2><p>'+s[1]+'</p><p>Тайн раскрыто: '+Object.keys(G.sec).length+'/'+Object.keys(SEC).length+'</p>')}
+for(const k in SEC){const f=P[k][2];P[k][2]=()=>f()+(pg[k]?'':'<button class="psst" onclick="secret()">🤫 не трогай</button>')}
+const pt8=paint;paint=()=>{if($('tl'))pt8()};
+/* рыбалка паролей */
+let fish='';const cm8=cmd;cmd=()=>{const v=$('cm2').value.trim().toLowerCase();if(v=='antivirus'){G.virus=0;log.push('Вирус обиделся и ушёл.')}else if(v=='fish'){fish=pick(['орёл','пикап','бургер']);log.push('Пароль на '+fish[0]+', букв: '+fish.length)}else if(fish&&v){if(v.replace('е','ё')==fish||v==fish){S.m+=40;fish='';G.hack=1;log.push('КЛЮНУЛО! +$40');ev('🎣 Выловлен пароль')}else log.push('Сорвалось.')}else return cm8();log=log.slice(-6);draw()};
+/* вирус и всплывающие окна */
+function cure(){if(!pay(40))return;G.virus=0;up('Страницы снова стоят ровно.')}
+const pop=document.createElement('div');pop.id='pop';document.body.appendChild(pop);
+function close8(){pop.style.display='none'}
+function flee(b){if((b.n=(b.n||0)+1)>2)return close8();b.style.marginLeft=rnd(60)+'%'}
+setInterval(()=>{if(S.jail||chasing()||R()>.3)return;pop.innerHTML='<b>🎉 Вы 1000000-й посетитель!</b><br><button onclick="G.virus=1;close8();draw()">ЗАБРАТЬ ПРИЗ</button><br><button onclick="flee(this)">✖</button>';pop.style.display='block'},40000);
+const d8=draw;draw=()=>{d8();$('c').style.transform=G.virus?'rotate(180deg)':'';if(G.virus)$('msg').innerHTML='🦠 Вирус! '+btn('Лечить $40','cure()')};
+C.find[2]='Поиск по всему интернету.';
+/* концовки: запуск */
+function finish(n,h,t){G.ends[n]=1;save();panel('<h2>КОНЦОВКА '+n+': '+h+'</h2><p>'+t+'</p><p>Открыто: '+Object.keys(G.ends).length+'/3</p>'+btn('Начать заново','newGame()'))}
+const go9=go;go=k=>{go9(k);if(cur=='fbi'&&G.l>=8)finish(1,'🦅 Агент на службе','Харрис выдаёт вам значок, накладные усы и фургон «Цветы». Теперь подозрительные это остальные.')};
+const sl9=sleep;sleep=()=>{sl9();if(G.c==8){G.c=9;S.m=0;S.car=null;S.inv=[];draw();finish(2,'🏎 Забрали','Ночью пришёл агент SuperCars, вежливо разулся и украл пикап, деньги, вещи и вас. Теперь вы тестируете тормоза.')}};
+const cm9=cmd;cmd=()=>{if($('cm2').value.trim().toLowerCase()!='seed')return cm9();if(S.t==0&&G.l==4){G.seed=1;log.push('Семя посеяно.')}else log.push('Почва не готова.');log=log.slice(-6);draw()};
+const uf9=ufo;ufo=()=>{uf9();if(G.l==6&&S.st==2){G.ufo9=1;sm='НЛО: «Две звезды. Свой. Передаём зерно».';draw()}};
+const f9=find;find=()=>{const q=$('q').value.toLowerCase().includes('supercars');f9();if(q&&G.c==3){G.c=4;save();say('🏎 SuperCars: склад прямо за гаражом дяди Вити.')}};
+const d0=draw;draw=()=>{if(P[cur])d0()};
+draw();if(S.jail)bust();
+/* Telegram Mini App */
+(()=>{const tg=window.Telegram&&window.Telegram.WebApp;if(!tg||!tg.initData)return;
+tg.ready();tg.expand();if(tg.isVersionAtLeast('7.7'))tg.disableVerticalSwipes();
+if(!tg.isVersionAtLeast('6.9'))return;
+const cs=tg.CloudStorage;let ready=0,last='';
+const state=()=>JSON.stringify(Object.assign({},S,{ts:0}));
+/* облако: куски по 4000 символов, m = "время:число кусков" */
+function push(){if(!ready||state()==last)return;last=state();S.ts=Date.now();save();const d=JSON.stringify(S),p=d.match(/[\s\S]{1,4000}/g);let left=p.length;
+p.forEach((x,i)=>cs.setItem('s'+i,x,e=>{if(e){last='';return}if(!--left)cs.setItem('m',S.ts+':'+p.length)}))}
+cs.getItem('m',(e,m)=>{if(e)return;const[ts,n]=(m||'0:0').split(':').map(Number);
+if(!n||ts<=(S.ts||0)){ready=1;return}
+cs.getItems([...Array(n)].map((_,i)=>'s'+i),(e,v)=>{if(e)return;const d=[...Array(n)].map((_,i)=>v['s'+i]).join('');
+try{JSON.parse(d);localStorage.usnet=d;location.reload()}catch(x){ready=1}})});
+setInterval(push,3000);document.addEventListener('visibilitychange',push);
+window.tgReset=done=>{ready=0;cs.setItem('m','0:0',done)};
+})();
+function newGame(){const go=()=>{try{localStorage.removeItem('usnet')}catch(e){}location.reload()};window.tgReset?window.tgReset(go):go()}
+</script></body></html>
